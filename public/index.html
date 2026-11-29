@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kits solares para tu casa | BBK Energy Solutions</title>
-<meta name="description" content="Kits solares con inversor híbrido, baterías LiFePO4 y paneles de 550 W. Instalación incluida y no pagas nada hasta que todo funcione. Black Friday hasta el 28 de noviembre: desde $1,870.">
+<meta name="description" content="Kits solares con inversor híbrido, baterías LiFePO4 y paneles de 550 W. Instalación incluida y no pagas nada hasta que todo funcione. Desde $2,200.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://www.bbkenergy.com/">
 <link rel="alternate" hreflang="es" href="https://www.bbkenergy.com/">
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="es_LA">
 <meta property="og:url" content="https://www.bbkenergy.com/">
 <meta property="og:title" content="Kits solares para tu casa · Instalamos primero, pagas después">
-<meta property="og:description" content="Inversor híbrido, baterías LiFePO4 y paneles de 550 W con instalación incluida. No pagas ni un centavo hasta que todo funcione. Black Friday hasta el 28 de noviembre: desde $1,870.">
+<meta property="og:description" content="Inversor híbrido, baterías LiFePO4 y paneles de 550 W con instalación incluida. No pagas ni un centavo hasta que todo funcione. Desde $2,200.">
 <meta property="og:image" content="https://www.bbkenergy.com/og-image.jpg">
 <meta property="og:image:secure_url" content="https://www.bbkenergy.com/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="BBK Energy Solutions: kits solares para tu casa. Instalamos primero, pagas después.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kits solares para tu casa · Instalamos primero, pagas después">
-<meta name="twitter:description" content="No pagas ni un centavo hasta que tu kit esté instalado y funcionando. Black Friday hasta el 28 de noviembre: desde $1,870.">
+<meta name="twitter:description" content="No pagas ni un centavo hasta que tu kit esté instalado y funcionando. Desde $2,200.">
 <meta name="twitter:image" content="https://www.bbkenergy.com/og-image.jpg">
 <link rel="preload" as="image" href="logo.webp">
 <script type="application/ld+json">
@@ -102,7 +102,7 @@
    "@id": "https://www.bbkenergy.com/#page",
    "url": "https://www.bbkenergy.com/",
    "name": "Kits solares para tu casa | BBK Energy Solutions",
-   "description": "Kits solares con inversor híbrido, baterías LiFePO4 y paneles de 550 W. Instalación incluida y no pagas nada hasta que todo funcione. Black Friday hasta el 28 de noviembre: desde $1,870.",
+   "description": "Kits solares con inversor híbrido, baterías LiFePO4 y paneles de 550 W. Instalación incluida y no pagas nada hasta que todo funcione. Desde $2,200.",
    "inLanguage": "es",
    "isPartOf": {
     "@id": "https://www.bbkenergy.com/#web"
@@ -128,9 +128,8 @@
       "sku": "BBK-KIT-1",
       "offers": {
        "@type": "Offer",
-       "price": "1870",
+       "price": "2200",
        "priceCurrency": "USD",
-       "priceValidUntil": "2026-11-28",
        "availability": "https://schema.org/InStock",
        "url": "https://www.bbkenergy.com/#kit1",
        "seller": {
@@ -154,9 +153,8 @@
       "sku": "BBK-KIT-2",
       "offers": {
        "@type": "Offer",
-       "price": "2200",
+       "price": "2800",
        "priceCurrency": "USD",
-       "priceValidUntil": "2026-11-28",
        "availability": "https://schema.org/InStock",
        "url": "https://www.bbkenergy.com/#kit2",
        "seller": {
@@ -180,9 +178,8 @@
       "sku": "BBK-KIT-3",
       "offers": {
        "@type": "Offer",
-       "price": "2860",
+       "price": "3300",
        "priceCurrency": "USD",
-       "priceValidUntil": "2026-11-28",
        "availability": "https://schema.org/InStock",
        "url": "https://www.bbkenergy.com/#kit3",
        "seller": {
@@ -206,9 +203,8 @@
       "sku": "BBK-KIT-4",
       "offers": {
        "@type": "Offer",
-       "price": "3850",
+       "price": "4300",
        "priceCurrency": "USD",
-       "priceValidUntil": "2026-11-28",
        "availability": "https://schema.org/InStock",
        "url": "https://www.bbkenergy.com/#kit4",
        "seller": {
@@ -232,9 +228,8 @@
       "sku": "BBK-KIT-5",
       "offers": {
        "@type": "Offer",
-       "price": "6380",
+       "price": "8140",
        "priceCurrency": "USD",
-       "priceValidUntil": "2026-11-28",
        "availability": "https://schema.org/InStock",
        "url": "https://www.bbkenergy.com/#kit5",
        "seller": {
@@ -258,9 +253,8 @@
       "sku": "BBK-KIT-6",
       "offers": {
        "@type": "Offer",
-       "price": "10890",
+       "price": "12430",
        "priceCurrency": "USD",
-       "priceValidUntil": "2026-11-28",
        "availability": "https://schema.org/InStock",
        "url": "https://www.bbkenergy.com/#kit6",
        "seller": {
@@ -1635,6 +1629,7 @@ html.lock{overflow:hidden}
     if(!OFFER.on){
       // Tras la oferta, los datos estructurados vuelven al precio regular
       document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+        if(sc.textContent.indexOf('"priceValidUntil"')<0) return; // ya tiene los precios regulares
         var map={}; KITS.forEach(function(k){ map[k.sale]=k.reg; }); sc.textContent=sc.textContent.replace(/"price": "(\d+)",/g,function(m,v){ return '"price": "'+(map[v]||v)+'",'; }).replace(/\s*"priceValidUntil": "[^"]*",/g,"");
       });
       return;
