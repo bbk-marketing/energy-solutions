@@ -20,7 +20,7 @@
   css.textContent =
     /* gorro de Papá Noel sobre la primera B del logo */
     "a.logo{position:relative}" +
-    ".xmas-hat{position:absolute;left:-6%;top:-26%;width:24%;pointer-events:none;transform:rotate(-16deg);transform-origin:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}" +
+    ".xmas-hat{position:absolute;left:-10%;top:-38%;width:34%;pointer-events:none;transform:rotate(-16deg);transform-origin:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}" +
     ".xmas-hat svg{display:block;width:100%;height:auto}" +
     /* guirnalda de luces bajo la barra de navegación */
     ".xmas-lights{position:absolute;left:0;right:0;bottom:-11px;height:18px;pointer-events:none;overflow:hidden;z-index:1}" +

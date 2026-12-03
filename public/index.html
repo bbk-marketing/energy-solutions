@@ -761,15 +761,6 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-block:40px 120px
 .sheet{position:fixed;inset:0;z-index:60;background:rgba(3,6,9,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
 html.lock{overflow:hidden}
 .sheet-panel{max-width:1160px;margin:0 auto;background:var(--night);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,32px);display:grid;gap:28px;position:relative}
-.kit-video{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);background:linear-gradient(120deg,rgba(24,119,242,.22),rgba(127,227,255,.08));border:1px solid rgba(24,119,242,.55);border-radius:20px;padding:14px 18px;transition:border-color .2s,transform .2s}
-.kit-video:hover{border-color:var(--volt);transform:translateY(-1px)}
-.kv-play{flex:none;width:48px;height:48px;border-radius:50%;background:#1877F2;color:#fff;display:grid;place-items:center;box-shadow:0 6px 22px -6px rgba(24,119,242,.8)}
-.kv-play svg{margin-left:3px}
-.kv-txt{display:grid;gap:2px;min-width:0}
-.kv-txt b{font:500 clamp(16px,2.2vw,20px)/1.2 var(--f-display)}
-.kv-txt span{font-size:13.5px;color:var(--muted)}
-.kv-go{margin-left:auto;flex:none;font:600 14px var(--f-body);background:#1877F2;color:#fff;border-radius:999px;padding:10px 16px;white-space:nowrap}
-@media (max-width:560px){.kv-go{display:none}.kit-video{padding:12px 14px}}
 .sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .sheet-head h2{font-size:clamp(28px,4vw,42px);margin:6px 0 6px}
 .sheet-head .specline{font-family:var(--f-data);font-size:13px;color:var(--muted)}
@@ -787,6 +778,12 @@ html.lock{overflow:hidden}
 .kit-tabs button[aria-pressed="true"]{color:#1A0F02;background:var(--sun);border-color:var(--sun)}
 .sim-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:20px;align-items:start}
 .sim-grid > *{min-width:0}
+.sim-grid.has-video{grid-template-columns:1fr minmax(260px,340px)}
+.kv-card{flex-direction:column!important}
+.kv-card .fbpost-img{aspect-ratio:4/5!important;width:100%!important}
+.kv-card .fbpost-img img{object-position:center top!important}
+.kv-card .fbpost-body p{-webkit-line-clamp:3}
+@media (max-width:1020px){.sim-grid.has-video{grid-template-columns:1fr}.kv-card{order:-1;max-width:420px;width:100%;justify-self:center}}
 .timebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .timebar input{flex:1;min-width:140px;accent-color:var(--sun)}
 .timebar output{font:500 15px var(--f-data);min-width:52px}
@@ -1200,11 +1197,6 @@ html.lock{overflow:hidden}
     <button class="x-btn" id="sheet-close" type="button" aria-label="Cerrar">×</button>
   </div>
   <div class="sheet-panel">
-    <a class="kit-video" id="sheet-video" href="#" target="_blank" rel="noopener" hidden>
-      <span class="kv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-      <span class="kv-txt"><b id="sheet-video-title">Mira el kit funcionando</b><span>Video en Facebook · se abre en una pestaña nueva</span></span>
-      <span class="kv-go" aria-hidden="true">Ver video ↗</span>
-    </a>
     <div class="sheet-head">
       <div>
         <span class="eyebrow">Cómo funciona</span>
@@ -1218,9 +1210,13 @@ html.lock{overflow:hidden}
       </div>
     </div>
     <div class="kit-tabs" id="kit-tabs" role="group" aria-label="Cambiar de kit"></div>
-    <div class="sim-grid">
+    <div class="sim-grid" id="sim-grid">
       <div class="console" id="sheet-console"></div>
-      <div class="panel-box">
+      <a class="fbpost reel kv-card" id="sheet-video" href="#" target="_blank" rel="noopener" hidden>
+        <div class="fbpost-img"><img id="sheet-video-img" src="" alt="" loading="lazy" decoding="async" width="360" height="450"><span class="fb-badge"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg> Reel</span><span class="fb-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <div class="fbpost-body"><span class="fbpost-meta" id="sheet-video-meta">Mira el kit funcionando</span><p id="sheet-video-text"></p><span class="fbpost-cta">Ver el vídeo en Facebook →</span></div>
+      </a>
+      <div class="panel-box" id="sheet-chart-box">
         <div class="timebar">
           <button class="btn btn-ghost btn-sm live-btn" id="t-live" type="button"><span class="dot"></span> Ahora (hora HAV)</button>
           <button class="btn btn-ghost btn-sm" id="t-play" type="button">▶ Reproducir el día</button>
@@ -1284,16 +1280,16 @@ html.lock{overflow:hidden}
   var IMG={1:"img/kit1.webp",2:"img/kit2.webp",3:"img/kit3.webp",4:"img/kit4.webp",5:"img/kit5.webp",6:"img/kit6.webp"};
   // ---------- Kits reales (BBK Energy, oct 2026) ----------
   var KITS = [
-    {n:1,reg:2200,sale:1870,inv:3600,vdc:24,vac:"120 V",bat:"1 × 24 V 100 Ah",kwh:2.4,pv:2,cats:["basic"],img:IMG[1],video:"https://www.facebook.com/reel/2122647185058871",
+    {n:1,reg:2200,sale:1870,inv:3600,vdc:24,vac:"120 V",bat:"1 × 24 V 100 Ah",kwh:2.4,pv:2,cats:["basic"],img:IMG[1],video:"https://www.facebook.com/reel/2122647185058871",vimg:"img/video-kit1.webp",vtxt:"¿Se fue la corriente? Esto es lo que sigue funcionando en tu casa con el Kit No.1.",
      fit:"Luces, refrigerador, ventiladores, TV y carga de móviles durante el apagón.",
      desc:"Mantiene lo imprescindible cuando se va la luz. El refrigerador no se apaga, tienes luz en toda la casa por la noche, ventiladores para dormir y los móviles cargados. Con sol, los paneles mueven la casa y recargan la batería para la noche."},
-    {n:2,reg:2800,sale:2200,inv:4000,vdc:24,vac:"120 V",bat:"1 × 24 V 100 Ah",kwh:2.4,pv:4,cats:["basic"],img:IMG[2],video:"https://www.facebook.com/reel/1596606579178628",
+    {n:2,reg:2800,sale:2200,inv:4000,vdc:24,vac:"120 V",bat:"1 × 24 V 100 Ah",kwh:2.4,pv:4,cats:["basic"],img:IMG[2],video:"https://www.facebook.com/reel/1596606579178628",vimg:"img/video-kit2.webp",vtxt:"El Kit No.2 tiene el doble de paneles que el Kit No.1. ¿Qué cambia en tu casa?",
      fit:"El doble de paneles: más energía de día para cocinar con olla arrocera, multipropósito o microondas.",
      desc:"Con cuatro paneles produce el doble durante el día. Puedes cocinar con la olla arrocera, la multipropósito o el microondas a mediodía sin tocar la batería, y llegar a la noche con ella llena."},
-    {n:3,reg:3300,sale:2860,inv:4000,vdc:24,vac:"120 V",bat:"2 × 24 V 100 Ah",kwh:4.8,pv:4,cats:["basic"],img:IMG[3],video:"https://www.facebook.com/reel/3434257776771963",
+    {n:3,reg:3300,sale:2860,inv:4000,vdc:24,vac:"120 V",bat:"2 × 24 V 100 Ah",kwh:4.8,pv:4,cats:["basic"],img:IMG[3],video:"https://www.facebook.com/reel/3434257776771963",vimg:"img/video-kit3.webp",vtxt:"¿Y si tu refrigerador no se apagara nunca, ni con apagón? Con el Kit No.3 tu comida está a salvo las 24 horas.",
      fit:"Doble batería para pasar la noche con ventiladores, refrigerador, nevera y TV.",
      desc:"Dos baterías (4,8 kWh) para que la noche deje de ser un problema. Refrigerador y nevera encendidos, ventiladores hasta el amanecer y la TV, aunque la red esté caída muchas horas."},
-    {n:4,reg:4300,sale:3850,inv:4000,vdc:24,vac:"120 V",bat:"3 × 24 V 100 Ah",kwh:7.2,pv:5,cats:["basic"],img:IMG[4],video:"https://www.facebook.com/reel/1490193873037428",
+    {n:4,reg:4300,sale:3850,inv:4000,vdc:24,vac:"120 V",bat:"3 × 24 V 100 Ah",kwh:7.2,pv:5,cats:["basic"],img:IMG[4],video:"https://www.facebook.com/reel/1490193873037428",vimg:"img/video-kit4.webp",vtxt:"Cinco paneles, tres baterías y una casa que sigue funcionando cuando se va la corriente.",
      fit:"Tres baterías y cinco paneles: cocina eléctrica de día y ventiladores toda la noche.",
      desc:"Tres baterías y cinco paneles: la casa funciona casi como si nada pasara. Cocina eléctrica a mediodía, refrigerador y nevera siempre encendidos, y ventiladores y TV toda la noche."},
     {n:5,reg:8140,sale:6380,inv:5000,vdc:48,vac:"110/220 V",bat:"1 × 51,2 V 314 Ah",kwh:16.1,pv:6,cats:["ac","full"],img:IMG[5],
@@ -1771,8 +1767,17 @@ html.lock{overflow:hidden}
     var k=KITS[n-1]; SK=k;
     if(carry) SSTATE[n]=JSON.parse(JSON.stringify(carry)); else if(!SSTATE[n]) SSTATE[n]=preset(PRESETS[n]);
     document.getElementById("sheet-title").textContent="Kit "+k.n;
-    var sv=document.getElementById("sheet-video");
-    if(k.video){ sv.href=k.video; document.getElementById("sheet-video-title").textContent="Mira el Kit "+k.n+" funcionando"; sv.setAttribute("aria-label","Ver el video del Kit "+k.n+" en Facebook (se abre en una pestaña nueva)"); sv.hidden=false; } else sv.hidden=true;
+    // Video del kit (Reel de Facebook): tarjeta a la derecha de la simulación; la gráfica del día pasa debajo
+    var sv=document.getElementById("sheet-video"), sg=document.getElementById("sim-grid"), cb=document.getElementById("sheet-chart-box");
+    if(k.video){
+      sv.href=k.video; sv.setAttribute("aria-label","Ver el vídeo del Kit "+k.n+" en Facebook (se abre en una pestaña nueva)");
+      var vi=document.getElementById("sheet-video-img"); vi.src=k.vimg||""; vi.alt="Vídeo del Kit "+k.n+" de BBK Energy";
+      document.getElementById("sheet-video-meta").textContent="Mira el Kit "+k.n+" funcionando";
+      document.getElementById("sheet-video-text").textContent=k.vtxt||"";
+      sv.hidden=false; sg.classList.add("has-video"); if(cb.parentNode===sg) sg.parentNode.insertBefore(cb,sg.nextSibling);
+    } else {
+      sv.hidden=true; sg.classList.remove("has-video"); if(cb.parentNode!==sg) sg.appendChild(cb);
+    }
     var si=document.getElementById("sheet-img"); if(k.img){ si.src=k.img; si.alt="Kit "+k.n+": inversor, baterías y paneles"; si.hidden=false; } else si.hidden=true;
     document.getElementById("sheet-price").innerHTML=priceHTML(k,'instalación incluida · + traslado · $0 hasta que esté instalado');
     document.getElementById("sheet-spec").textContent="Inversor "+kw(k.inv)+" kW "+k.vdc+" V · "+k.vac+" · "+k.bat+" ("+nf(k.kwh,1)+" kWh) · "+k.pv+" × 550 W";
