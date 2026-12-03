@@ -18,10 +18,8 @@
 
   var css = document.createElement("style");
   css.textContent =
-    /* gorro de Papá Noel sobre la primera B del logo */
-    "a.logo{position:relative}" +
-    ".xmas-hat{position:absolute;left:-10%;top:-38%;width:34%;pointer-events:none;transform:rotate(-16deg);transform-origin:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}" +
-    ".xmas-hat svg{display:block;width:100%;height:auto}" +
+    /* logo navideño de BBK (con gorro), un poco más alto porque el gorro ocupa la parte de arriba */
+    "header.nav .logo-img.xmas-logo{height:46px}footer .logo-img.xmas-logo{height:64px}" +
     /* guirnalda de luces bajo la barra de navegación */
     ".xmas-lights{position:absolute;left:0;right:0;bottom:-11px;height:18px;pointer-events:none;overflow:hidden;z-index:1}" +
     ".xmas-lights svg{display:block;width:100%;height:18px}" +
@@ -41,13 +39,9 @@
   document.head.appendChild(css);
   document.documentElement.classList.add("xmas");
 
-  // Gorro
-  var HAT = '<svg viewBox="0 0 64 56" aria-hidden="true"><path d="M6 44C14 22 30 6 50 8c-6 6-7 14-4 22l4 14z" fill="#D62839"/>' +
-    '<path d="M50 8c-6 6-7 14-4 22l4 14h-6l-3-13c-2-9 2-18 9-23z" fill="#A61B2B"/>' +
-    '<circle cx="52" cy="9" r="7" fill="#fff"/><rect x="2" y="40" width="54" height="13" rx="6.5" fill="#fff"/>' +
-    '<rect x="2" y="47" width="54" height="6" rx="3" fill="#E4EAF0"/></svg>';
-  document.querySelectorAll("a.logo").forEach(function (a) {
-    var s = document.createElement("span"); s.className = "xmas-hat"; s.innerHTML = HAT; a.appendChild(s);
+  // Logo navideño (logo-navidad.webp): sustituye al logo normal mientras dure la Navidad
+  document.querySelectorAll("a.logo .logo-img").forEach(function (img) {
+    img.src = "logo-navidad.webp"; img.width = 360; img.height = 163; img.classList.add("xmas-logo");
   });
 
   // Luces
