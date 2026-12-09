@@ -606,7 +606,10 @@ details p{margin:0 0 18px;color:var(--muted);max-width:70ch}
 
 /* footer */
 footer{border-top:1px solid var(--line);margin-top:72px;padding-block:40px 120px;font-size:14px;color:var(--muted)}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.foot .kits-line{display:flex;flex-wrap:wrap;gap:4px 10px}
+.kit-more{display:inline-block;margin-top:10px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.kit-more:hover{color:var(--text)}
 .foot h4{font:500 12px var(--f-data);letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin:0 0 12px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .foot a{text-decoration:none}
@@ -1172,6 +1175,7 @@ html.lock{overflow:hidden}
           <button type="button" id="hc" aria-pressed="false">Alto contraste</button>
         </div>
       </div>
+      <div><h4>Información</h4><ul><li><a href="preguntas-frecuentes">Preguntas frecuentes</a></li><li><a href="que-kit-solar-necesito">¿Qué kit solar necesito?</a></li><li><a href="aire-acondicionado-con-energia-solar">Aire acondicionado con energía solar</a></li><li><a href="instalacion-y-garantia">Instalación y garantía</a></li><li><a href="pagar-despues-de-instalar">Pagar después de instalar</a></li><li>Fichas de los kits:<div class="kits-line"><a href="kit-1">Kit 1</a><a href="kit-2">Kit 2</a><a href="kit-3">Kit 3</a><a href="kit-4">Kit 4</a><a href="kit-5">Kit 5</a><a href="kit-6">Kit 6</a></div></li></ul></div>
       <div><h4>Contacto</h4><ul><li><a href="tel:+12396104193">+1 (239) 610-4193</a></li><li><a href="mailto:info@bbkenergy.com">info@bbkenergy.com</a></li><li><a href="https://wa.me/12396104193" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#registro">Registro</a></li><li>9990 Coconut Road, Unit 3502<br>Estero, FL 34135</li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a></li><li><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></li><li><a href="uso-de-datos.html" target="_blank" rel="noopener">Uso y protección de datos</a></li></ul></div>
     </div>
@@ -1628,7 +1632,8 @@ html.lock{overflow:hidden}
       '<div><dt>Paneles</dt><dd>'+k.pv+' × 550 W+</dd></div></dl>'+
       '<div class="incl"><span>Instalación incluida</span><span>Accesorios y protecciones</span>'+(k.extra?'<span>'+k.extra+'</span>':'')+'</div>'+
       '<div class="actions"><button class="btn btn-sun btn-sm" type="button" data-how="'+k.n+'">Cómo funciona</button>'+
-      '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+wa("Hola, me interesa el Kit "+k.n+" ("+usd(k.price)+offerTxt()+": inversor "+kw(k.inv)+" kW, "+nf(k.kwh,1)+" kWh de batería, "+k.pv+" paneles). ¿Cuánto sería el traslado a mi dirección?")+'">Cotizar por WhatsApp</a></div>';
+      '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+wa("Hola, me interesa el Kit "+k.n+" ("+usd(k.price)+offerTxt()+": inversor "+kw(k.inv)+" kW, "+nf(k.kwh,1)+" kWh de batería, "+k.pv+" paneles). ¿Cuánto sería el traslado a mi dirección?")+'">Cotizar por WhatsApp</a></div>'+
+      '<a class="kit-more" href="kit-'+k.n+'">Ficha completa del Kit '+k.n+' →</a>';
     return el;
   }
   var grid=document.getElementById("kitgrid");
