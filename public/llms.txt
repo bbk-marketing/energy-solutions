@@ -7,18 +7,24 @@ Datos clave:
 - Solo instalaciones domésticas (casas). No hacemos instalaciones en RV, botes ni negocios.
 - Pago: $0 hasta que todo esté instalado. Se acepta tarjeta de crédito.
 - Financiamiento: solo para personas que viven y trabajan en Estados Unidos; se gestiona por WhatsApp con un asesor.
-- Garantía: incluida en el servicio.
+- Garantía: incluida en el servicio. Cubre el reemplazo completo de un equipo dañado y la reparación en sitio de fallas menores, con mano de obra incluida.
+- Instalación: traslado más instalación en un plazo de 7 a 10 días.
+- Se vende siempre instalado (no vendemos el kit suelto). No hay pago a plazos.
+- Marcas habituales: inversores Anenji, baterías TB Solano y paneles Longi. El inventario rota rápido, así que la marca exacta se confirma al agendar la instalación.
+- Se recomienda no cargar las baterías desde la red eléctrica cubana (llega con menos de 100 V y menos de 48 Hz y daña los equipos); cada kit está dimensionado para funcionar sin la red.
+- Zonas de servicio: sucursales en Cabaiguán (principal, Sancti Spíritus), Jagüey Grande (Matanzas) y Pinar del Río. Llegamos a Pinar del Río, Artemisa, La Habana, Mayabeque, Matanzas, Cienfuegos, Villa Clara, Sancti Spíritus, Ciego de Ávila, Camagüey, Las Tunas y Granma. Por ahora no a Holguín, Santiago de Cuba, Guantánamo ni la Isla de la Juventud, ni a Bahía Honda, Candelaria y San Cristóbal (Artemisa). El traslado requiere cotización según la dirección; la web muestra un estimado aproximado por provincia (por ejemplo, unos 240 USD a La Habana). Detalle: https://www.bbkenergy.com/zonas-de-servicio
+- Facturación: BBK Energy Solutions LLC, empresa constituida en Florida, Estados Unidos.
 - Atención humana: de 7:00 a. m. a 10:30 p. m., hora de La Habana (HAV). Fuera de ese horario responde un asistente virtual.
 - Precios en dólares estadounidenses (USD), instalación y accesorios incluidos; el traslado se cotiza aparte.
 
 ## Kits
 
-- [Kit 1, USD 2,200](https://www.bbkenergy.com/#kits): inversor híbrido 3,6 kW 24 V, 1 batería LiFePO4 24 V 100 Ah (2,4 kWh), 2 paneles de 550 W.
-- [Kit 2, USD 2,800](https://www.bbkenergy.com/#kits): inversor híbrido 4 kW 24 V, 1 batería LiFePO4 24 V 100 Ah (2,4 kWh), 4 paneles de 550 W.
-- [Kit 3, USD 3,300](https://www.bbkenergy.com/#kits): inversor híbrido 4 kW 24 V, 2 baterías LiFePO4 24 V 100 Ah (4,8 kWh), 4 paneles de 550 W.
-- [Kit 4, USD 4,300](https://www.bbkenergy.com/#kits): inversor híbrido 4 kW 24 V, 3 baterías LiFePO4 24 V 100 Ah (7,2 kWh), 5 paneles de 550 W.
-- [Kit 5, USD 8,140](https://www.bbkenergy.com/#kits): inversor híbrido 5 kW 48 V 110/220 V, 1 batería LiFePO4 51,2 V 314 Ah (16 kWh), 6 paneles de 550 W. Admite aire acondicionado.
-- [Kit 6, USD 12,430](https://www.bbkenergy.com/#kits): inversor híbrido 12 kW 48 V 110/220 V, 2 baterías LiFePO4 51,2 V 314 Ah (32 kWh), 8 paneles de 550 W, alarma contra intrusos con detector de movimiento. Admite aire acondicionado.
+- [Kit 1, USD 2,200](https://www.bbkenergy.com/kit-1): inversor híbrido 3,6 kW 24 V, 1 batería LiFePO4 24 V 100 Ah (2,4 kWh), 2 paneles de 550 W.
+- [Kit 2, USD 2,800](https://www.bbkenergy.com/kit-2): inversor híbrido 4 kW 24 V, 1 batería LiFePO4 24 V 100 Ah (2,4 kWh), 4 paneles de 550 W.
+- [Kit 3, USD 3,300](https://www.bbkenergy.com/kit-3): inversor híbrido 4 kW 24 V, 2 baterías LiFePO4 24 V 100 Ah (4,8 kWh), 4 paneles de 550 W.
+- [Kit 4, USD 4,300](https://www.bbkenergy.com/kit-4): inversor híbrido 4 kW 24 V, 3 baterías LiFePO4 24 V 100 Ah (7,2 kWh), 5 paneles de 550 W.
+- [Kit 5, USD 8,140](https://www.bbkenergy.com/kit-5): inversor híbrido 5 kW 48 V 110/220 V, 1 batería LiFePO4 51,2 V 314 Ah (16 kWh), 6 paneles de 550 W. Admite aire acondicionado.
+- [Kit 6, USD 12,430](https://www.bbkenergy.com/kit-6): inversor híbrido 12 kW 48 V 110/220 V, 2 baterías LiFePO4 51,2 V 314 Ah (32 kWh), 8 paneles de 550 W, alarma contra intrusos con detector de movimiento. Admite aire acondicionado.
 
 Solo los kits 5 y 6 admiten aire acondicionado.
 
@@ -32,6 +38,14 @@ Solo los kits 5 y 6 admiten aire acondicionado.
 ## Páginas
 
 - [Inicio](https://www.bbkenergy.com/): kits, cómo se paga, financiamiento, preguntas frecuentes y registro.
+- [Preguntas frecuentes](https://www.bbkenergy.com/preguntas-frecuentes): todas las respuestas en una página.
+- [¿Qué kit solar necesito?](https://www.bbkenergy.com/que-kit-solar-necesito)
+- [Aire acondicionado con energía solar](https://www.bbkenergy.com/aire-acondicionado-con-energia-solar)
+- [Cargar baterías desde la red eléctrica](https://www.bbkenergy.com/cargar-baterias-desde-la-red-electrica)
+- [Pagar después de instalar](https://www.bbkenergy.com/pagar-despues-de-instalar)
+- [Instalación y garantía](https://www.bbkenergy.com/instalacion-y-garantia)
+- [Zonas de servicio y traslado por provincia](https://www.bbkenergy.com/zonas-de-servicio)
+- [Apagones en Cuba y energía solar](https://www.bbkenergy.com/apagones-en-cuba-energia-solar)
 - [Términos y condiciones](https://www.bbkenergy.com/terminos.html)
 - [Política de privacidad](https://www.bbkenergy.com/privacidad.html)
 - [Uso de datos y consentimiento](https://www.bbkenergy.com/uso-de-datos.html)
