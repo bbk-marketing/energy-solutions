@@ -39,10 +39,12 @@ KITS = [
          desc="Tres baterías y cinco paneles: la casa funciona casi como si nada pasara. Cocina eléctrica a mediodía, refrigerador y nevera siempre encendidos, y ventiladores y TV toda la noche.",
          eq=["Más de 10 luces LED", "3 ventiladores", "2 TV", "1 refrigerador", "1 nevera (congelador)", "Olla arrocera y microondas", "Cocina de inducción"]),
     dict(n=5, price=8140, inv="5 kW", vdc=48, vac="110/220 V", bat="1 batería LiFePO4 de 51,2 V y 314 Ah", kwh="16", pv=6, ac=True,
+         video="https://www.facebook.com/share/r/1EQkzaVRwn/",
          fit="Sistema de 48 V con salida 110/220 V: casa completa con aire acondicionado.",
          desc="El salto a casa completa. Sistema de 48 V, salida 110/220 V y 16 kWh de batería. Admite aire acondicionado, cocina eléctrica y todos los equipos del día a día.",
          eq=["1 aire acondicionado de 12 000 BTU (8 h)", "Más de 10 luces LED", "2 ventiladores", "2 TV", "1 refrigerador y 1 nevera", "Olla arrocera y microondas", "Cocina de inducción"]),
     dict(n=6, price=12430, inv="12 kW", vdc=48, vac="110/220 V", bat="2 baterías LiFePO4 de 51,2 V y 314 Ah", kwh="32", pv=8, ac=True,
+         video="https://www.facebook.com/share/r/1JimaC1vqc/",
          extra="Alarma contra intrusos con detector de movimiento",
          fit="12 kW y 32 kWh: varios aires y calentador de agua en una casa grande.",
          desc="Para casas grandes. Inversor de 12 kW, 32 kWh de batería y ocho paneles: varios aires acondicionados, calentador de agua y cocina eléctrica a la vez.",
@@ -101,6 +103,8 @@ FAQ = [
              "No. Todos los kits se venden instalados, con estructura, cables, protecciones, puesta a tierra y accesorios incluidos en el precio."),
             ("¿Cuánto tarda la instalación?",
              "Por lo general, el traslado y la instalación se hacen en 7 a 10 días desde que confirmas. El traslado se cotiza aparte según tu dirección."),
+            ("¿A qué provincias llegan y cuánto cuesta el traslado?",
+             "Instalamos desde Pinar del Río hasta Granma, con sucursales en Cabaiguán (la principal), Jagüey Grande y Pinar del Río. Por ahora no llegamos a Holguín, Santiago de Cuba ni Guantánamo. El traslado se calcula por kilómetro desde la sucursal más cercana: por ejemplo, a La Habana suele ser de 240 USD. En la página de zonas de servicio tienes el aproximado para cada provincia."),
             ("¿Qué marcas usan?",
              "El inventario rota rápido, así que no garantizamos una marca concreta en la cotización. Normalmente trabajamos con inversores Anenji, baterías TB Solano y paneles Longi. Al confirmar la cita de instalación te decimos los modelos exactos y te enviamos la ficha técnica."),
             ("¿Qué cubre la garantía?",
@@ -203,7 +207,7 @@ def faq_links(cur=None):
 FOOT = """<footer><div class="cols">
 <div><h4>Kits</h4><ul>{kits}</ul></div>
 <div><h4>Preguntas frecuentes</h4><ul><li><a href="preguntas-frecuentes">Todas las preguntas</a></li>{faqs}</ul></div>
-<div><h4>Contacto</h4><ul><li><a href="https://wa.me/12396104193" target="_blank" rel="noopener">WhatsApp +1 (239) 610-4193</a></li><li><a href="mailto:info@bbkenergy.com">info@bbkenergy.com</a></li><li>9990 Coconut Road, Unit 3502, Estero, FL 34135</li><li><a href="terminos.html">Términos</a> · <a href="privacidad.html">Privacidad</a></li></ul></div>
+<div><h4>Contacto</h4><ul><li><a href="https://wa.me/12396104193" target="_blank" rel="noopener">WhatsApp +1 (239) 610-4193</a></li><li><a href="mailto:info@bbkenergy.com">info@bbkenergy.com</a></li><li>9990 Coconut Road, Unit 3502, Estero, FL 34135</li><li><a href="zonas-de-servicio">Zonas de servicio</a></li><li><a href="terminos.html">Términos</a> · <a href="privacidad.html">Privacidad</a></li></ul></div>
 </div><p>© 2026 BBK Energy Solutions LLC · Todos los derechos reservados.</p></footer>"""
 
 def footer():
@@ -335,15 +339,119 @@ def build_hub():
                 "Respuestas sobre kits solares para casa: qué kit necesito, aire acondicionado, apagones en Cuba, pago después de instalar, instalación y garantía.",
                 body, [faq_ld(allqa), crumbs([("Inicio", ""), ("Preguntas frecuentes", "preguntas-frecuentes")])], "Ayuda")
 
+# ---------- Zonas de servicio (datos de Jorge, 8 dic 2026) ----------
+# Traslado: tarifa por km de ida desde la sucursal. Distancias por carretera hasta la capital provincial
+# (calcularruta.com, aproximadas). La Habana y Santa Clara usan la tarifa habitual que da Jorge.
+SUC = {
+    "jaguey": dict(name="Jagüey Grande", prov="Matanzas", rate=1.4),
+    "cabaiguan": dict(name="Cabaiguán", prov="Sancti Spíritus", rate=1.2, main=True),
+    "pinar": dict(name="Pinar del Río", prov="Pinar del Río", rate=None),
+}
+ZONAS = [
+    dict(slug="kit-solar-pinar-del-rio", prov="Pinar del Río", cap="Pinar del Río", suc="pinar"),
+    dict(slug="kit-solar-artemisa", prov="Artemisa", cap="Artemisa", suc="jaguey", km=228,
+         note="Desde la sucursal de Jagüey Grande atendemos Artemisa excepto los municipios de Bahía Honda, Candelaria y San Cristóbal; para esos municipios consulta con un asesor."),
+    dict(slug="kit-solar-la-habana", prov="La Habana", cap="La Habana", suc="jaguey", km=148, fixed=240),
+    dict(slug="kit-solar-mayabeque", prov="Mayabeque", cap="San José de las Lajas", suc="jaguey", km=117),
+    dict(slug="kit-solar-matanzas", prov="Matanzas", cap="Matanzas", suc="jaguey", km=86,
+         note="Nuestra sucursal de Jagüey Grande está en la propia provincia de Matanzas, así que el traslado a municipios cercanos es más corto."),
+    dict(slug="kit-solar-cienfuegos", prov="Cienfuegos", cap="Cienfuegos", suc="jaguey", km=91),
+    dict(slug="kit-solar-villa-clara", prov="Villa Clara", cap="Santa Clara", suc="cabaiguan", km=93, fixed=112),
+    dict(slug="kit-solar-sancti-spiritus", prov="Sancti Spíritus", cap="Sancti Spíritus", suc="cabaiguan", km=20,
+         note="Cabaiguán es nuestra sucursal principal, en la propia provincia de Sancti Spíritus. También se encarga de las reparaciones de garantía."),
+    dict(slug="kit-solar-ciego-de-avila", prov="Ciego de Ávila", cap="Ciego de Ávila", suc="cabaiguan", km=132),
+    dict(slug="kit-solar-camaguey", prov="Camagüey", cap="Camagüey", suc="cabaiguan", km=208),
+    dict(slug="kit-solar-las-tunas", prov="Las Tunas", cap="Las Tunas", suc="cabaiguan", km=329),
+    dict(slug="kit-solar-granma", prov="Granma", cap="Bayamo", suc="cabaiguan", km=410),
+]
+NO_ZONA = "Holguín, Santiago de Cuba y Guantánamo"
+
+def traslado(z):
+    if z.get("fixed"): return z["fixed"]
+    r = SUC[z["suc"]]["rate"]
+    return int(round(z["km"] * r / 5.0) * 5) if r else None
+
+def zona_links(cur=None):
+    return '<div class="others">' + "".join(
+        f'<a href="{z["slug"]}"{" aria-current=\"page\"" if z["slug"] == cur else ""}>{e(z["prov"])}</a>'
+        for z in ZONAS if z["slug"] != cur) + "</div>"
+
+def build_zona(z):
+    su = SUC[z["suc"]]; t = traslado(z); p = z["prov"]
+    if t:
+        tr = f"aprox. {usd(t)}"
+        tr_txt = (f"El traslado desde nuestra sucursal de {su['name']} hasta {z['cap']} es de unos {usd(t)}"
+                  + ("" if z.get("fixed") else f" (unos {z['km']} km por carretera a {str(su['rate']).replace('.', ',')} USD por km de ida)")
+                  + ". A otros municipios se calcula igual, por kilómetro; un asesor te da la cifra exacta para tu dirección.")
+        ex = (f'<table class="specs"><tr><th scope="row">Kit 3 + traslado</th><td>{usd(3300)} + {usd(t)} ≈ <b>{usd(3300 + t)}</b></td></tr>'
+              f'<tr><th scope="row">Kit 5 + traslado</th><td>{usd(8140)} + {usd(t)} ≈ <b>{usd(8140 + t)}</b></td></tr></table>'
+              f'<p style="font-size:14px;color:var(--muted)">Ejemplo aproximado hasta {e(z["cap"])}. La instalación y los accesorios ya van incluidos en el precio del kit.</p>')
+    else:
+        tr = "lo cotiza un asesor"
+        tr_txt = f"El traslado desde nuestra sucursal de {su['name']} lo calcula un asesor según tu municipio y dirección."
+        ex = ""
+    title = f"Kits solares en {p}, Cuba · instalación y traslado | BBK Energy"
+    desc = f"Kits solares para casa en {p} con instalación incluida. Sucursal {su['name']}, traslado {tr}, instalación en 7 a 10 días y pago después de instalar."
+    msg = f"Hola, vivo en {p} y quiero cotizar un kit solar con traslado a mi dirección."
+    body = f"""<p class="crumbs"><a href="./">Inicio</a> › <a href="zonas-de-servicio">Zonas de servicio</a> › {e(p)}</p>
+<h1>Kits solares en {e(p)}</h1>
+<p class="lead">Instalamos kits solares para casa en {e(p)} desde nuestra sucursal de {e(su['name'])}. Llevamos el kit, lo instalamos y pagas solo cuando todo está funcionando.</p>
+<div class="cta"><a class="btn btn-wa" href="{e(wa(msg))}" target="_blank" rel="noopener">Cotizar en {e(p)} por WhatsApp</a><a class="btn btn-ghost" href="./#finder">Encuentra tu kit</a></div>
+<table class="specs">
+<tr><th scope="row">Sucursal</th><td>{e(su['name'])}{' (sucursal principal)' if su.get('main') else ''}, {e(su['prov'])}</td></tr>
+<tr><th scope="row">Traslado a {e(z['cap'])}</th><td>{e(tr)}</td></tr>
+<tr><th scope="row">Plazo</th><td>Traslado e instalación en 7 a 10 días, por lo general</td></tr>
+<tr><th scope="row">Pago</th><td>Después de instalar, sin reserva ni anticipo · tarjeta de crédito</td></tr>
+<tr><th scope="row">Garantía</th><td>Incluida en el servicio</td></tr>
+</table>
+<h2>¿Cuánto cuesta el traslado a {e(p)}?</h2>
+<p>{e(tr_txt)}</p>
+{ex}
+{f'<div class="box">{e(z["note"])}</div>' if z.get('note') else ''}
+<h2>Qué kit elegir</h2>
+<p>Con la red dando solo unas horas de corriente al día, los kits están pensados para que la casa funcione sin depender de ella. Del Kit 1 al 4 cubren luces, refrigerador, ventiladores, TV y cocina ligera; para aire acondicionado necesitas el <a href="kit-5">Kit 5</a> o el <a href="kit-6">Kit 6</a>.</p>
+{kit_links()}
+<h2>Otras provincias</h2>
+<p>Por ahora no llegamos a {NO_ZONA}.</p>
+{zona_links(z['slug'])}
+"""
+    ld = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Instalación de kits solares para casa",
+          "name": f"Kits solares instalados en {p}", "description": desc, "url": f"{SITE}/{z['slug']}", "provider": ORG,
+          "areaServed": {"@type": "AdministrativeArea", "name": f"{p}, Cuba"}}
+    return page(z["slug"], title, desc, body, [ld, crumbs([("Inicio", ""), ("Zonas de servicio", "zonas-de-servicio"), (p, z["slug"])])], "Zonas de servicio")
+
+def build_zonas_hub():
+    rows = "".join(
+        f'<tr><th scope="row"><a href="{z["slug"]}">{e(z["prov"])}</a></th><td>{e(SUC[z["suc"]]["name"])}</td><td>{(usd(traslado(z)) + " hasta " + e(z["cap"])) if traslado(z) else "Lo cotiza un asesor"}</td></tr>'
+        for z in ZONAS)
+    body = f"""<p class="crumbs"><a href="./">Inicio</a> › Zonas de servicio</p>
+<h1>Zonas de servicio en Cuba</h1>
+<p class="lead">Instalamos kits solares para casa desde tres sucursales: Cabaiguán (la principal), Jagüey Grande y Pinar del Río. El traslado se calcula por kilómetro desde la sucursal más cercana.</p>
+<table class="specs"><tr><th scope="col">Provincia</th><th scope="col">Sucursal</th><th scope="col">Traslado aproximado</th></tr>{rows}</table>
+<p style="font-size:14px;color:var(--muted)">Cifras aproximadas hasta la capital provincial. Jagüey Grande calcula 1,4 USD por km y Cabaiguán 1,2 USD por km de ida. Un asesor te confirma el traslado exacto a tu dirección.</p>
+<div class="box">Por ahora no llegamos a {NO_ZONA}.</div>
+<div class="cta"><a class="btn btn-wa" href="{e(wa('Hola, quiero saber el traslado de un kit solar a mi dirección.'))}" target="_blank" rel="noopener">Preguntar el traslado por WhatsApp</a></div>
+<h2>Nuestros kits</h2>
+{kit_links()}
+"""
+    ld = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Instalación de kits solares para casa",
+          "provider": ORG, "url": f"{SITE}/zonas-de-servicio",
+          "areaServed": [{"@type": "AdministrativeArea", "name": f"{z['prov']}, Cuba"} for z in ZONAS]}
+    return page("zonas-de-servicio", "Zonas de servicio en Cuba: sucursales y traslado de kits solares | BBK Energy",
+                "Provincias de Cuba donde instalamos kits solares para casa, sucursales de Cabaiguán, Jagüey Grande y Pinar del Río, y traslado aproximado a cada provincia.",
+                body, [ld, crumbs([("Inicio", ""), ("Zonas de servicio", "zonas-de-servicio")])], "Zonas de servicio")
+
 def main():
     out = {}
     for k in KITS: out[k["slug"] + ".html"] = build_kit(k)
     for f in FAQ: out[f["slug"] + ".html"] = build_faq(f)
     out["preguntas-frecuentes.html"] = build_hub()
+    for z in ZONAS: out[z["slug"] + ".html"] = build_zona(z)
+    out["zonas-de-servicio.html"] = build_zonas_hub()
     for name, s in out.items():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as fh: fh.write(s)
     # sitemap
-    urls = ["", "terminos.html", "privacidad.html", "uso-de-datos.html", "preguntas-frecuentes"] + [k["slug"] for k in KITS] + [f["slug"] for f in FAQ]
+    urls = ["", "terminos.html", "privacidad.html", "uso-de-datos.html", "preguntas-frecuentes"] + [k["slug"] for k in KITS] + [f["slug"] for f in FAQ] + ["zonas-de-servicio"] + [z["slug"] for z in ZONAS]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh: fh.write(sm)
