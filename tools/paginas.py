@@ -104,7 +104,7 @@ FAQ = [
             ("¿Cuánto tarda la instalación?",
              "Por lo general, el traslado y la instalación se hacen en 7 a 10 días desde que confirmas. El traslado se cotiza aparte según tu dirección."),
             ("¿A qué provincias llegan y cuánto cuesta el traslado?",
-             "Instalamos desde Pinar del Río hasta Granma, con sucursales en Cabaiguán (la principal), Jagüey Grande y Pinar del Río. Por ahora no llegamos a Holguín, Santiago de Cuba ni Guantánamo. El traslado se calcula por kilómetro desde la sucursal más cercana: por ejemplo, a La Habana suele ser de 240 USD. En la página de zonas de servicio tienes el aproximado para cada provincia."),
+             "Instalamos desde Pinar del Río hasta Granma, con sucursales en Cabaiguán (la principal), Jagüey Grande y Pinar del Río. Por ahora no llegamos a Holguín, Santiago de Cuba, Guantánamo ni la Isla de la Juventud. El traslado se calcula por kilómetro desde la sucursal más cercana: por ejemplo, a La Habana suele ser de 240 USD. En la página de zonas de servicio tienes el aproximado para cada provincia."),
             ("¿Qué marcas usan?",
              "El inventario rota rápido, así que no garantizamos una marca concreta en la cotización. Normalmente trabajamos con inversores Anenji, baterías TB Solano y paneles Longi. Al confirmar la cita de instalación te decimos los modelos exactos y te enviamos la ficha técnica."),
             ("¿Qué cubre la garantía?",
@@ -364,7 +364,7 @@ ZONAS = [
     dict(slug="kit-solar-las-tunas", prov="Las Tunas", cap="Las Tunas", suc="cabaiguan", km=329),
     dict(slug="kit-solar-granma", prov="Granma", cap="Bayamo", suc="cabaiguan", km=410),
 ]
-NO_ZONA = "Holguín, Santiago de Cuba y Guantánamo"
+NO_ZONA = "Holguín, Santiago de Cuba, Guantánamo ni la Isla de la Juventud"
 
 def traslado(z):
     if z.get("fixed"): return z["fixed"]
