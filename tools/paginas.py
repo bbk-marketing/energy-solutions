@@ -104,7 +104,7 @@ FAQ = [
             ("¿Cuánto tarda la instalación?",
              "Por lo general, el traslado y la instalación se hacen en 7 a 10 días desde que confirmas. El traslado se cotiza aparte según tu dirección."),
             ("¿A qué provincias llegan y cuánto cuesta el traslado?",
-             "Instalamos desde Pinar del Río hasta Granma, con sucursales en Cabaiguán (la principal), Jagüey Grande y Pinar del Río. Por ahora no llegamos a Holguín, Santiago de Cuba, Guantánamo ni la Isla de la Juventud. El traslado se calcula por kilómetro desde la sucursal más cercana: por ejemplo, a La Habana suele ser de 240 USD. En la página de zonas de servicio tienes el aproximado para cada provincia."),
+             "Instalamos desde Pinar del Río hasta Granma, con sucursales en Cabaiguán (la principal), Jagüey Grande y Pinar del Río. Por ahora no llegamos a Holguín, Santiago de Cuba, Guantánamo ni la Isla de la Juventud. El traslado requiere cotización según tu dirección; en la página de zonas de servicio tienes un estimado aproximado para cada provincia (por ejemplo, unos 240 USD a La Habana)."),
             ("¿Qué marcas usan?",
              "El inventario rota rápido, así que no garantizamos una marca concreta en la cotización. Normalmente trabajamos con inversores Anenji, baterías TB Solano y paneles Longi. Al confirmar la cita de instalación te decimos los modelos exactos y te enviamos la ficha técnica."),
             ("¿Qué cubre la garantía?",
@@ -350,7 +350,7 @@ SUC = {
 ZONAS = [
     dict(slug="kit-solar-pinar-del-rio", prov="Pinar del Río", cap="Pinar del Río", suc="pinar"),
     dict(slug="kit-solar-artemisa", prov="Artemisa", cap="Artemisa", suc="jaguey", km=228,
-         note="Desde la sucursal de Jagüey Grande atendemos Artemisa excepto los municipios de Bahía Honda, Candelaria y San Cristóbal; para esos municipios consulta con un asesor."),
+         note="Desde la sucursal de Jagüey Grande atendemos la provincia de Artemisa, excepto los municipios de Bahía Honda, Candelaria y San Cristóbal, a los que por ahora no llegamos."),
     dict(slug="kit-solar-la-habana", prov="La Habana", cap="La Habana", suc="jaguey", km=148, fixed=240),
     dict(slug="kit-solar-mayabeque", prov="Mayabeque", cap="San José de las Lajas", suc="jaguey", km=117, fixed=200),
     dict(slug="kit-solar-matanzas", prov="Matanzas", cap="Matanzas", suc="jaguey", km=86,
@@ -379,19 +379,18 @@ def zona_links(cur=None):
 def build_zona(z):
     su = SUC[z["suc"]]; t = traslado(z); p = z["prov"]
     if t:
-        tr = f"aprox. {usd(t)}"
-        tr_txt = (f"El traslado desde nuestra sucursal de {su['name']} hasta {z['cap']} es de unos {usd(t)}"
-                  + ("" if z.get("fixed") else f" (unos {z['km']} km por carretera a {str(su['rate']).replace('.', ',')} USD por km de ida)")
-                  + ". A otros municipios se calcula igual, por kilómetro; un asesor te da la cifra exacta para tu dirección.")
+        tr = f"Requiere cotización · estimado aprox. {usd(t)}"
+        tr_txt = (f"El traslado requiere cotización: depende de tu municipio y dirección. Como referencia, desde nuestra sucursal de {su['name']} "
+                  f"hasta {z['cap']} se estima en aproximadamente {usd(t)}. Un asesor te confirma la cifra exacta antes de cerrar el precio.")
         ex = (f'<table class="specs"><tr><th scope="row">Kit 3 + traslado</th><td>{usd(3300)} + {usd(t)} ≈ <b>{usd(3300 + t)}</b></td></tr>'
               f'<tr><th scope="row">Kit 5 + traslado</th><td>{usd(8140)} + {usd(t)} ≈ <b>{usd(8140 + t)}</b></td></tr></table>'
-              f'<p style="font-size:14px;color:var(--muted)">Ejemplo aproximado hasta {e(z["cap"])}. La instalación y los accesorios ya van incluidos en el precio del kit.</p>')
+              f'<p style="font-size:14px;color:var(--muted)">Estimado aproximado hasta {e(z["cap"])}; el traslado final requiere cotización. La instalación y los accesorios ya van incluidos en el precio del kit.</p>')
     else:
-        tr = "lo cotiza un asesor"
+        tr = "Requiere cotización"
         tr_txt = f"El traslado desde nuestra sucursal de {su['name']} lo calcula un asesor según tu municipio y dirección."
         ex = ""
     title = f"Kits solares en {p}, Cuba · instalación y traslado | BBK Energy"
-    desc = f"Kits solares para casa en {p} con instalación incluida. Sucursal {su['name']}, traslado {tr}, instalación en 7 a 10 días y pago después de instalar."
+    desc = f"Kits solares para casa en {p} con instalación incluida. Sucursal {su['name']}, traslado con cotización{(' (estimado aprox. ' + usd(t) + ')') if t else ''}, instalación en 7 a 10 días y pago después de instalar."
     msg = f"Hola, vivo en {p} y quiero cotizar un kit solar con traslado a mi dirección."
     body = f"""<p class="crumbs"><a href="./">Inicio</a> › <a href="zonas-de-servicio">Zonas de servicio</a> › {e(p)}</p>
 <h1>Kits solares en {e(p)}</h1>
@@ -422,14 +421,14 @@ def build_zona(z):
 
 def build_zonas_hub():
     rows = "".join(
-        f'<tr><th scope="row"><a href="{z["slug"]}">{e(z["prov"])}</a></th><td>{e(SUC[z["suc"]]["name"])}</td><td>{(usd(traslado(z)) + " hasta " + e(z["cap"])) if traslado(z) else "Lo cotiza un asesor"}</td></tr>'
+        f'<tr><th scope="row"><a href="{z["slug"]}">{e(z["prov"])}</a></th><td>{e(SUC[z["suc"]]["name"])}</td><td>{("aprox. " + usd(traslado(z)) + " hasta " + e(z["cap"])) if traslado(z) else "Requiere cotización"}</td></tr>'
         for z in ZONAS)
     body = f"""<p class="crumbs"><a href="./">Inicio</a> › Zonas de servicio</p>
 <h1>Zonas de servicio en Cuba</h1>
-<p class="lead">Instalamos kits solares para casa desde tres sucursales: Cabaiguán (la principal), Jagüey Grande y Pinar del Río. El traslado se calcula por kilómetro desde la sucursal más cercana.</p>
-<table class="specs"><tr><th scope="col">Provincia</th><th scope="col">Sucursal</th><th scope="col">Traslado aproximado</th></tr>{rows}</table>
-<p style="font-size:14px;color:var(--muted)">Cifras aproximadas hasta la capital provincial. Jagüey Grande calcula 1,4 USD por km y Cabaiguán 1,2 USD por km de ida. Un asesor te confirma el traslado exacto a tu dirección.</p>
-<div class="box">Por ahora no llegamos a {NO_ZONA}.</div>
+<p class="lead">Instalamos kits solares para casa desde tres sucursales: Cabaiguán (la principal), Jagüey Grande y Pinar del Río. El traslado requiere cotización según tu dirección; abajo tienes un estimado aproximado por provincia.</p>
+<table class="specs"><tr><th scope="col">Provincia</th><th scope="col">Sucursal</th><th scope="col">Traslado estimado</th></tr>{rows}</table>
+<p style="font-size:14px;color:var(--muted)">Estimados aproximados hasta la capital provincial, solo como referencia. El traslado requiere cotización: un asesor te confirma la cifra exacta para tu dirección.</p>
+<div class="box">Por ahora no llegamos a {NO_ZONA}, ni a los municipios de Bahía Honda, Candelaria y San Cristóbal (Artemisa).</div>
 <div class="cta"><a class="btn btn-wa" href="{e(wa('Hola, quiero saber el traslado de un kit solar a mi dirección.'))}" target="_blank" rel="noopener">Preguntar el traslado por WhatsApp</a></div>
 <h2>Nuestros kits</h2>
 {kit_links()}
