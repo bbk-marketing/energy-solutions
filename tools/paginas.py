@@ -352,7 +352,7 @@ ZONAS = [
     dict(slug="kit-solar-artemisa", prov="Artemisa", cap="Artemisa", suc="jaguey", km=228,
          note="Desde la sucursal de Jagüey Grande atendemos Artemisa excepto los municipios de Bahía Honda, Candelaria y San Cristóbal; para esos municipios consulta con un asesor."),
     dict(slug="kit-solar-la-habana", prov="La Habana", cap="La Habana", suc="jaguey", km=148, fixed=240),
-    dict(slug="kit-solar-mayabeque", prov="Mayabeque", cap="San José de las Lajas", suc="jaguey", km=117),
+    dict(slug="kit-solar-mayabeque", prov="Mayabeque", cap="San José de las Lajas", suc="jaguey", km=117, fixed=200),
     dict(slug="kit-solar-matanzas", prov="Matanzas", cap="Matanzas", suc="jaguey", km=86,
          note="Nuestra sucursal de Jagüey Grande está en la propia provincia de Matanzas, así que el traslado a municipios cercanos es más corto."),
     dict(slug="kit-solar-cienfuegos", prov="Cienfuegos", cap="Cienfuegos", suc="jaguey", km=91),
