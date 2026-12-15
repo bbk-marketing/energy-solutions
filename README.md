@@ -18,6 +18,23 @@ Web ilustrativa de kits solares para el hogar (fase 1, sin compra en línea). To
 5. **Deploy**. Activa *Auto Deploy* para que cada push a `main` se publique solo.
 6. En el DNS del dominio, apunta `A @` y `CNAME www` (o `A www`) a la IP del servidor de EasyPanel.
 
+## Versión USA (ventas solo en Estados Unidos)
+
+Hay dos versiones del sitio en el mismo repositorio. La actual no se toca:
+
+| Versión | Carpeta | Dockerfile | nginx | Generador de páginas |
+|---|---|---|---|---|
+| Actual | `public/` | `Dockerfile` | `nginx.conf` | `tools/paginas.py` |
+| USA | `public-usa/` | `Dockerfile.usa` | `nginx-usa.conf` | `tools/paginas_usa.py` |
+
+La versión USA es idéntica a la actual, salvo que solo vende en Estados Unidos: la red eléctrica del gráfico aparece "caída por huracanes y tornados" (un día entero sin red), la hora de referencia es la del Este de EE. UU. (ET) y la simulación solar usa Estero, Florida. No tiene páginas de zonas de servicio; nginx redirige esas direcciones antiguas a la portada.
+
+**Cambiar a la versión USA en EasyPanel:** servicio `bbk-energy-web` → **Build** → Dockerfile → ruta `Dockerfile.usa` → **Save** → **Deploy**.
+
+**Volver a la versión actual:** la misma ruta, `Dockerfile` → **Save** → **Deploy**.
+
+Si cambias un precio o un texto común, cámbialo en las dos carpetas (y en los dos generadores, `python3 tools/paginas.py` y `python3 tools/paginas_usa.py`).
+
 ## Probar en local
 
 ```sh
