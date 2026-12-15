@@ -27,7 +27,7 @@ Hay dos versiones del sitio en el mismo repositorio. La actual no se toca:
 | Actual | `public/` | `Dockerfile` | `nginx.conf` | `tools/paginas.py` |
 | USA | `public-usa/` | `Dockerfile.usa` | `nginx-usa.conf` | `tools/paginas_usa.py` |
 
-La versión USA es idéntica a la actual, salvo que solo vende en Estados Unidos: la red eléctrica del gráfico aparece "caída por huracanes y tornados" (un día entero sin red), la hora de referencia es la del Este de EE. UU. (ET) y la simulación solar usa Estero, Florida. No tiene páginas de zonas de servicio; nginx redirige esas direcciones antiguas a la portada.
+La versión USA está **en inglés** (páginas con nombres en inglés: `/faq`, `/terms.html`, `/privacy.html`…; nginx redirige las direcciones antiguas en español) y solo vende en Estados Unidos. Los vídeos de Facebook de los kits están desactivados porque están en español. Por lo demás es igual a la actual: la red eléctrica del gráfico aparece "caída por huracanes y tornados" (un día entero sin red), la hora de referencia es la del Este de EE. UU. (ET) y la simulación solar usa Estero, Florida. No tiene páginas de zonas de servicio; nginx redirige esas direcciones antiguas a la portada.
 
 **Cambiar a la versión USA en EasyPanel:** servicio `bbk-energy-web` → **Build** → Dockerfile → ruta `Dockerfile.usa` → **Save** → **Deploy**.
 
