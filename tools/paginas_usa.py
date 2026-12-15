@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
-"""Versión USA: genera las páginas de cada kit y de preguntas frecuentes en public-usa/.
+"""USA version (English): builds the kit pages, FAQ pages and sitemap in public-usa/.
 
-Uso:  python3 tools/paginas_usa.py      (escribe en public-usa/)
+Usage:  python3 tools/paginas_usa.py      (writes to public-usa/)
 
-Es la copia de tools/paginas.py para la etapa de ventas solo en Estados Unidos:
-sin zonas de servicio ni referencias fuera de EE. UU.
-
-Los datos de los kits están aquí abajo (KITS). Si cambia un precio o un
-componente, cámbialo también en public-usa/index.html (array KITS) y vuelve a
-ejecutar este script.
+This is the English, USA-only copy of tools/paginas.py. Kit data is below
+(KITS). If a price or a component changes, update public-usa/index.html too
+(KITS array) and run this script again.
 """
 import html, json, os, urllib.parse
 
@@ -21,127 +18,130 @@ def usd(n): return "USD " + f"{n:,}"
 def wa(t): return f"https://wa.me/{WA}?text=" + urllib.parse.quote(t)
 
 KITS = [
-    dict(n=1, price=2200, inv="3,6 kW", vdc=24, vac="120 V", bat="1 batería LiFePO4 de 24 V y 100 Ah", kwh="2,4", pv=2,
-         video="https://www.facebook.com/reel/2122647185058871",
-         fit="Luces, refrigerador, ventiladores, TV y carga de móviles durante el apagón.",
-         desc="Mantiene lo imprescindible cuando se va la luz. El refrigerador no se apaga, tienes luz en toda la casa por la noche, ventiladores para dormir y los móviles cargados. Con sol, los paneles mueven la casa y recargan la batería para la noche.",
-         eq=["6 luces LED", "1 ventilador", "1 TV", "1 refrigerador", "Carga de móviles"]),
-    dict(n=2, price=2800, inv="4 kW", vdc=24, vac="120 V", bat="1 batería LiFePO4 de 24 V y 100 Ah", kwh="2,4", pv=4,
-         video="https://www.facebook.com/reel/1596606579178628",
-         fit="El doble de paneles: más energía de día para cocinar con olla arrocera, multipropósito o microondas.",
-         desc="Con cuatro paneles produce el doble durante el día. Puedes cocinar con la olla arrocera, la multipropósito o el microondas a mediodía sin tocar la batería, y llegar a la noche con ella llena.",
-         eq=["6 luces LED", "1 ventilador", "1 TV", "1 refrigerador", "Olla multipropósito de día"]),
-    dict(n=3, price=3300, inv="4 kW", vdc=24, vac="120 V", bat="2 baterías LiFePO4 de 24 V y 100 Ah", kwh="4,8", pv=4,
-         video="https://www.facebook.com/reel/3434257776771963",
-         fit="Doble batería para pasar la noche con ventiladores, refrigerador, nevera y TV.",
-         desc="Dos baterías (4,8 kWh) para que la noche deje de ser un problema. Refrigerador y nevera encendidos, ventiladores hasta el amanecer y la TV, aunque la red esté caída muchas horas.",
-         eq=["10 luces LED", "2 ventiladores", "1 TV", "1 refrigerador", "1 nevera (congelador)", "Olla arrocera", "Microondas"]),
-    dict(n=4, price=4300, inv="4 kW", vdc=24, vac="120 V", bat="3 baterías LiFePO4 de 24 V y 100 Ah", kwh="7,2", pv=5,
-         video="https://www.facebook.com/reel/1490193873037428",
-         fit="Tres baterías y cinco paneles: cocina eléctrica de día y ventiladores toda la noche.",
-         desc="Tres baterías y cinco paneles: la casa funciona casi como si nada pasara. Cocina eléctrica a mediodía, refrigerador y nevera siempre encendidos, y ventiladores y TV toda la noche.",
-         eq=["Más de 10 luces LED", "3 ventiladores", "2 TV", "1 refrigerador", "1 nevera (congelador)", "Olla arrocera y microondas", "Cocina de inducción"]),
-    dict(n=5, price=8140, inv="5 kW", vdc=48, vac="110/220 V", bat="1 batería LiFePO4 de 51,2 V y 314 Ah", kwh="16", pv=6, ac=True,
-         video="https://www.facebook.com/share/r/1EQkzaVRwn/",
-         fit="Sistema de 48 V con salida 110/220 V: casa completa con aire acondicionado.",
-         desc="El salto a casa completa. Sistema de 48 V, salida 110/220 V y 16 kWh de batería. Admite aire acondicionado, cocina eléctrica y todos los equipos del día a día.",
-         eq=["1 aire acondicionado de 12 000 BTU (8 h)", "Más de 10 luces LED", "2 ventiladores", "2 TV", "1 refrigerador y 1 nevera", "Olla arrocera y microondas", "Cocina de inducción"]),
-    dict(n=6, price=12430, inv="12 kW", vdc=48, vac="110/220 V", bat="2 baterías LiFePO4 de 51,2 V y 314 Ah", kwh="32", pv=8, ac=True,
-         video="https://www.facebook.com/share/r/1JimaC1vqc/",
-         extra="Alarma contra intrusos con detector de movimiento",
-         fit="12 kW y 32 kWh: varios aires y calentador de agua en una casa grande.",
-         desc="Para casas grandes. Inversor de 12 kW, 32 kWh de batería y ocho paneles: varios aires acondicionados, calentador de agua y cocina eléctrica a la vez.",
-         eq=["2 aires acondicionados de 12 000 BTU (6 h)", "Calentador de agua eléctrico", "Más de 10 luces LED", "2 ventiladores", "2 TV", "1 refrigerador", "Olla arrocera y microondas"]),
+    dict(n=1, price=2200, inv="3.6 kW", vdc=24, vac="120 V", bat="1 LiFePO4 24 V 100 Ah battery", kwh="2.4", pv=2,
+         video=None,
+         fit="Lights, refrigerator, fans, TV and phone charging during the outage.",
+         desc="Keeps the essentials running when the power goes out. The refrigerator stays on, you have light throughout the house at night, fans to sleep and phones charged. When the sun is out, the panels power the house and recharge the battery for the night.",
+         eq=["6 LED lights", "1 fan", "1 TV", "1 refrigerator", "Phone charging"]),
+    dict(n=2, price=2800, inv="4 kW", vdc=24, vac="120 V", bat="1 LiFePO4 24 V 100 Ah battery", kwh="2.4", pv=4,
+         video=None,
+         fit="Twice the panels: more daytime power to cook with a rice cooker, multi-cooker or microwave.",
+         desc="With four panels it produces twice as much during the day. You can cook with the rice cooker, multi-cooker or microwave at midday without touching the battery, and reach the night with it full.",
+         eq=["6 LED lights", "1 fan", "1 TV", "1 refrigerator", "Multi-cooker during the day"]),
+    dict(n=3, price=3300, inv="4 kW", vdc=24, vac="120 V", bat="2 LiFePO4 24 V 100 Ah batteries", kwh="4.8", pv=4,
+         video=None,
+         fit="Double battery to get through the night with fans, refrigerator, freezer and TV.",
+         desc="Two batteries (4.8 kWh) so the night is no longer a problem. Refrigerator and freezer on, fans until dawn and the TV, even when the grid is down for many hours.",
+         eq=["10 LED lights", "2 fans", "1 TV", "1 refrigerator", "1 freezer", "Rice cooker", "Microwave"]),
+    dict(n=4, price=4300, inv="4 kW", vdc=24, vac="120 V", bat="3 LiFePO4 24 V 100 Ah batteries", kwh="7.2", pv=5,
+         video=None,
+         fit="Three batteries and five panels: electric stove during the day and fans all night.",
+         desc="Three batteries and five panels: the house runs almost as if nothing happened. Electric stove at midday, refrigerator and freezer always on, and fans and TV all night.",
+         eq=["More than 10 LED lights", "3 fans", "2 TVs", "1 refrigerator", "1 freezer", "Rice cooker and microwave", "Induction cooktop"]),
+    dict(n=5, price=8140, inv="5 kW", vdc=48, vac="110/220 V", bat="1 LiFePO4 51.2 V 314 Ah battery", kwh="16", pv=6, ac=True,
+         video=None,
+         fit="48 V system with 110/220 V output: the whole house, air conditioning included.",
+         desc="The step up to the whole house. 48 V system, 110/220 V output and 16 kWh of battery. Runs air conditioning, an electric stove and all your everyday appliances.",
+         eq=["1 air conditioner, 12,000 BTU (8 h)", "More than 10 LED lights", "2 fans", "2 TVs", "1 refrigerator and 1 freezer", "Rice cooker and microwave", "Induction cooktop"]),
+    dict(n=6, price=12430, inv="12 kW", vdc=48, vac="110/220 V", bat="2 LiFePO4 51.2 V 314 Ah batteries", kwh="32", pv=8, ac=True,
+         video=None,
+         extra="Intruder alarm with motion detector",
+         fit="12 kW and 32 kWh: several A/C units and a water heater in a large home.",
+         desc="For large homes. 12 kW inverter, 32 kWh of battery and eight panels: several air conditioners, a water heater and an electric stove at the same time.",
+         eq=["2 air conditioners, 12,000 BTU (6 h)", "Electric water heater", "More than 10 LED lights", "2 fans", "2 TVs", "1 refrigerator", "Rice cooker and microwave"]),
 ]
 for k in KITS:
-    k["pvw"] = f"{k['pv'] * 550:,}".replace(",", ".")
+    k["pvw"] = f"{k['pv'] * 550:,}"
     k["slug"] = f"kit-{k['n']}"
 
-# Preguntas frecuentes por tema. Cada tema es una página propia.
+# The Facebook reels are in Spanish, so video=None for now. Put the reel URL back here
+# (and in public-usa/index.html, KITS[].video) once there are English videos.
+
+# FAQ by topic. Each topic is its own page.
 FAQ = [
-    dict(slug="aire-acondicionado-con-energia-solar",
-         title="¿Qué kit solar necesito para un aire acondicionado?",
-         lead="Para un aire acondicionado necesitas un sistema de 48 V con salida 110/220 V y batería grande: nuestros kits 5 y 6.",
+    dict(slug="solar-air-conditioning",
+         title="Which solar kit do I need for an air conditioner?",
+         lead="To run an air conditioner you need a 48 V system with 110/220 V output and a large battery: our Kits 5 and 6.",
          qa=[
-            ("¿Qué kits admiten aire acondicionado?",
-             "Solo los kits 5 y 6. Tienen inversor de 48 V con salida 110/220 V y baterías de 16 kWh (Kit 5) o 32 kWh (Kit 6). Los kits 1 a 4 son de 24 V y están pensados para luces, refrigeración, ventiladores, TV y cocina, no para aires."),
-            ("¿Cuánto consume un aire de 12 000 BTU?",
-             "Un aire inverter de 12 000 BTU (1 tonelada) consume alrededor de 1 000 a 1 200 W mientras enfría. En 4 horas son unos 4 a 5 kWh, y en 8 horas unos 8 a 9 kWh. Un aire de 2 toneladas (24 000 BTU) ronda los 2 100 W y necesita 220 V."),
-            ("¿Me alcanza el Kit 5 para un aire, refrigerador y congelador?",
-             "Sí. Con un aire de 12 000 BTU unas horas al día, refrigerador, congelador, ventiladores, luces y TV, el consumo diario ronda los 9 a 12 kWh. El Kit 5 tiene 16 kWh de batería y 6 paneles de 550 W, y se puede ampliar con más paneles. Un asesor confirma el cálculo con tus equipos reales."),
-            ("¿Y si quiero dos aires o calentador de agua?",
-             "Para dos aires a la vez, calentador de agua eléctrico o una casa grande, el adecuado es el Kit 6: 12 kW de inversor, 32 kWh de batería y 8 paneles."),
+            ("Which kits can run air conditioning?",
+             "Only Kits 5 and 6. They have a 48 V inverter with 110/220 V output and 16 kWh (Kit 5) or 32 kWh (Kit 6) of battery. Kits 1 to 4 are 24 V and designed for lights, refrigeration, fans, TV and cooking, not for A/C."),
+            ("How much power does a 12,000 BTU air conditioner use?",
+             "A 12,000 BTU (1-ton) inverter A/C uses about 1,000 to 1,200 W while cooling. Over 4 hours that's about 4 to 5 kWh, and over 8 hours about 8 to 9 kWh. A 2-ton (24,000 BTU) unit uses around 2,100 W and needs 220 V."),
+            ("Is Kit 5 enough for an A/C, a refrigerator and a freezer?",
+             "Yes. With a 12,000 BTU A/C a few hours a day, a refrigerator, a freezer, fans, lights and TV, daily usage is about 9 to 12 kWh. Kit 5 has 16 kWh of battery and six 550 W panels, and you can add more panels. An advisor confirms the numbers with your actual appliances."),
+            ("What if I want two A/C units or a water heater?",
+             "For two A/C units at once, an electric water heater or a large home, the right choice is Kit 6: 12 kW inverter, 32 kWh of battery and 8 panels."),
          ]),
-    dict(slug="cargar-baterias-desde-la-red-electrica",
-         title="¿Puedo cargar las baterías desde la red eléctrica?",
-         lead="Sí. El inversor híbrido carga las baterías con los paneles y también con la red cuando hay corriente. Cuando un huracán o un tornado tumba la red, el kit sigue funcionando solo con el sol.",
+    dict(slug="charging-batteries-from-the-grid",
+         title="Can I charge the batteries from the power grid?",
+         lead="Yes. The hybrid inverter charges the batteries from the panels and also from the grid when power is available. When a hurricane or tornado knocks out the grid, the kit keeps running on sunlight alone.",
          qa=[
-            ("¿El inversor puede cargar la batería con la corriente de la calle?",
-             "Sí, los inversores híbridos cargan desde los paneles y desde la red, con prioridad solar y corriente de carga ajustable."),
-            ("¿Qué pasa si la red se cae por un huracán o un tornado?",
-             "El inversor pasa a las baterías en milisegundos y la casa sigue funcionando. De día, los paneles mueven la casa y recargan las baterías para la noche, aunque la red tarde días en volver."),
-            ("Entonces, ¿necesito la red para cargar las baterías?",
-             "No. Cada kit está calculado para funcionar solo con paneles y batería, sin contar con la red. Si hay corriente, mejor, pero no la necesitas."),
-            ("¿Cómo funciona la garantía?",
-             "La garantía está incluida en el servicio. Tu asesor te explica las condiciones exactas al firmar el certificado de garantía."),
+            ("Can the inverter charge the battery from utility power?",
+             "Yes. Hybrid inverters charge from the panels and from the grid, with solar priority and adjustable charging current."),
+            ("What happens if a hurricane or tornado takes down the grid?",
+             "The inverter switches to the batteries in milliseconds and the house keeps running. During the day, the panels power the house and recharge the batteries for the night, even if the grid takes days to come back."),
+            ("So do I need the grid to charge the batteries?",
+             "No. Every kit is sized to run on panels and batteries alone, without counting on the grid. If there's power, great, but you don't need it."),
+            ("How does the warranty work?",
+             "The warranty is included with the service. Your advisor explains the exact terms when you sign the warranty certificate."),
          ]),
-    dict(slug="pagar-despues-de-instalar",
-         title="¿Cuándo se paga el kit solar? Pagas después de instalar",
-         lead="No pagas nada hasta que tu kit está instalado, probado y funcionando: ni reserva ni anticipo.",
+    dict(slug="pay-after-installation",
+         title="When do I pay for the solar kit? You pay after installation",
+         lead="You pay nothing until your kit is installed, tested and working: no reservation fee and no deposit.",
          qa=[
-            ("¿Tengo que dar un anticipo o una reserva?",
-             "No. BBK Energy no cobra nada antes de que el sistema quede instalado y funcionando en tu casa."),
-            ("¿Cómo puedo pagar?",
-             "En un solo pago al terminar la instalación. Aceptamos tarjeta de crédito y otras formas que acuerdes con tu asesor. No vendemos a plazos."),
-            ("¿Hay financiamiento?",
-             "Solo para personas que viven y trabajan en Estados Unidos, sujeto a la aprobación de la entidad financiera. Escríbenos por WhatsApp y un asesor te explica los requisitos."),
-            ("¿Quién emite la factura?",
-             "BBK Energy Solutions LLC, empresa constituida en Florida, Estados Unidos."),
+            ("Do I have to pay a deposit or a reservation fee?",
+             "No. BBK Energy doesn't charge anything until the system is installed and working in your home."),
+            ("How can I pay?",
+             "In a single payment when the installation is finished. We accept credit cards and other methods you agree on with your advisor. We don't sell on installments."),
+            ("Is financing available?",
+             "Only for people who live and work in the United States, subject to approval by the lender. Message us on WhatsApp and an advisor will explain the requirements."),
+            ("Who issues the invoice?",
+             "BBK Energy Solutions LLC, a company incorporated in Florida, United States."),
          ]),
-    dict(slug="instalacion-y-garantia",
-         title="Instalación, plazos, marcas y garantía de los kits solares",
-         lead="Vendemos siempre el kit instalado. Por lo general, el traslado y la instalación se hacen en 7 a 10 días desde que confirmas.",
+    dict(slug="installation-and-warranty",
+         title="Installation, timelines, brands and warranty for our solar kits",
+         lead="We always sell the kit installed. Delivery and installation usually take 7 to 10 days from when you confirm.",
          qa=[
-            ("¿Venden el kit sin instalación?",
-             "No. Todos los kits se venden instalados, con estructura, cables, protecciones, puesta a tierra y accesorios incluidos en el precio."),
-            ("¿Cuánto tarda la instalación?",
-             "Por lo general, el traslado y la instalación se hacen en 7 a 10 días desde que confirmas. El traslado se cotiza aparte según tu dirección."),
-            ("¿Dónde instalan y cuánto cuesta el traslado?",
-             "Instalamos en viviendas en Estados Unidos. El traslado requiere cotización según tu dirección: escríbenos por WhatsApp y un asesor te confirma la cifra antes de cerrar el precio."),
-            ("¿Qué marcas usan?",
-             "El inventario rota rápido, así que no garantizamos una marca concreta en la cotización. Normalmente trabajamos con inversores Anenji, baterías TB Solano y paneles Longi. Al confirmar la cita de instalación te decimos los modelos exactos y te enviamos la ficha técnica."),
-            ("¿Qué cubre la garantía?",
-             "La garantía está incluida en el servicio. Si se daña un equipo, como el inversor, se sustituye completo; si es algo menor, se repara en tu casa. La mano de obra está incluida. Al firmar el certificado de garantía te dejamos los datos del equipo de Soporte y Garantía."),
+            ("Do you sell the kit without installation?",
+             "No. All kits are sold installed, with mounting structure, wiring, protection devices, grounding and accessories included in the price."),
+            ("How long does installation take?",
+             "Delivery and installation usually take 7 to 10 days from when you confirm. Delivery is quoted separately based on your address."),
+            ("Where do you install and how much is delivery?",
+             "We install in homes in the United States. Delivery requires a quote based on your address: message us on WhatsApp and an advisor will confirm the amount before closing the price."),
+            ("Which brands do you use?",
+             "Our inventory turns over quickly, so we don't guarantee a specific brand in the quote. We usually work with Anenji inverters, TB Solano batteries and Longi panels. When we confirm your installation appointment, we tell you the exact models and send you the spec sheet."),
+            ("What does the warranty cover?",
+             "The warranty is included with the service. If a unit fails, such as the inverter, it is replaced in full; if it's something minor, it is repaired at your home. Labor is included. When you sign the warranty certificate, we give you the contact details of our Support and Warranty team."),
          ]),
-    dict(slug="que-kit-solar-necesito",
-         title="¿Qué kit solar necesito para mi casa?",
-         lead="Depende de qué quieras mantener encendido cuando se va la luz. Esta guía te orienta en un minuto; el cálculo final lo confirma un asesor.",
+    dict(slug="which-solar-kit-do-i-need",
+         title="Which solar kit do I need for my home?",
+         lead="It depends on what you want to keep running when the power goes out. This guide points you in the right direction in a minute; an advisor confirms the final numbers.",
          qa=[
-            ("Solo lo imprescindible: luces, refrigerador, ventilador y TV",
-             "Kit 1 (USD 2,200): 2 paneles y 2,4 kWh de batería. Si además quieres cocinar de día con olla arrocera o microondas, el Kit 2 (USD 2,800) duplica los paneles."),
-            ("Pasar la noche con refrigerador, congelador y ventiladores",
-             "Kit 3 (USD 3,300): 2 baterías (4,8 kWh) y 4 paneles. Con cocina de inducción y más ventiladores, el Kit 4 (USD 4,300): 3 baterías (7,2 kWh) y 5 paneles."),
-            ("Casa completa con aire acondicionado",
-             "Kit 5 (USD 8,140): 48 V, salida 110/220 V, 16 kWh y 6 paneles. Para varios aires o calentador de agua, Kit 6 (USD 12,430): 12 kW, 32 kWh y 8 paneles."),
-            ("¿Cuánto dura la batería en un apagón?",
-             "Depende de lo que tengas encendido. Aunque la red no vuelva en días, los kits están calculados para que los paneles carguen la batería de día y la batería te cubra la noche. Prueba el simulador «Encuentra tu kit» en la página de inicio."),
+            ("Just the essentials: lights, refrigerator, fan and TV",
+             "Kit 1 (USD 2,200): 2 panels and 2.4 kWh of battery. If you also want to cook during the day with a rice cooker or microwave, Kit 2 (USD 2,800) doubles the panels."),
+            ("Get through the night with refrigerator, freezer and fans",
+             "Kit 3 (USD 3,300): 2 batteries (4.8 kWh) and 4 panels. With an induction cooktop and more fans, Kit 4 (USD 4,300): 3 batteries (7.2 kWh) and 5 panels."),
+            ("Whole house with air conditioning",
+             "Kit 5 (USD 8,140): 48 V, 110/220 V output, 16 kWh and 6 panels. For several A/C units or a water heater, Kit 6 (USD 12,430): 12 kW, 32 kWh and 8 panels."),
+            ("How long does the battery last in an outage?",
+             "It depends on what you have running. Even if the grid stays down for days, the kits are sized so the panels charge the battery during the day and the battery covers you at night. Try the \"Find your kit\" tool on the home page."),
          ]),
-    dict(slug="apagones-por-huracanes-y-tornados",
-         title="Apagones por huracanes y tornados: cómo un kit solar mantiene tu casa con luz",
-         lead="Cuando un huracán o un tornado deja la casa sin red durante días, un kit con inversor híbrido, baterías LiFePO4 y paneles solares hace que tu casa siga funcionando.",
+    dict(slug="hurricane-and-tornado-power-outages",
+         title="Hurricane and tornado power outages: how a solar kit keeps your lights on",
+         lead="When a hurricane or tornado leaves your home without power for days, a kit with a hybrid inverter, LiFePO4 batteries and solar panels keeps your home running.",
          qa=[
-            ("¿Qué pasa cuando se va la luz?",
-             "El inversor híbrido pasa a las baterías en milisegundos, sin que se apaguen los equipos. De día, los paneles mueven la casa y recargan las baterías para la noche."),
-            ("¿Funciona aunque la red tarde días en volver?",
-             "Sí. Calculamos cada kit sin contar con la red eléctrica, que tras un huracán o un tornado puede tardar días en restablecerse. Si llega la corriente, mejor, pero no la necesitas."),
-            ("¿Para quién son los kits?",
-             "Para viviendas en Estados Unidos. No hacemos instalaciones en negocios, botes ni vehículos. Pagas cuando el kit ya está instalado y funcionando."),
-            ("¿Cómo pido una cotización?",
-             "Escríbenos por WhatsApp al +1 (239) 610-4193 con los equipos que quieres conectar y la dirección de la casa. Un asesor te confirma el kit y el traslado."),
+            ("What happens when the power goes out?",
+             "The hybrid inverter switches to the batteries in milliseconds, without your appliances shutting off. During the day, the panels power the house and recharge the batteries for the night."),
+            ("Does it work even if the grid takes days to come back?",
+             "Yes. We size every kit without counting on the grid, which can take days to be restored after a hurricane or tornado. If power comes back, great, but you don't need it."),
+            ("Who are the kits for?",
+             "For homes in the United States. We don't install in businesses, boats or vehicles. You pay once the kit is installed and working."),
+            ("How do I get a quote?",
+             "Message us on WhatsApp at +1 (239) 610-4193 with the appliances you want to power and your home address. An advisor confirms the kit and the delivery cost."),
          ]),
 ]
 
-# ---------------------------------------------------------------- plantilla
+# ---------------------------------------------------------------- template
 CSS = """
 :root{--night:#070B10;--deck:#0D141C;--deck2:#121C27;--line:rgba(150,185,215,.16);--text:#EEF3F8;--muted:#9FB0C2;--sun:#FFB547;--ember:#FF7A3D;--ok:#5BE3A3;--wa:#25D366;--f-display:"Unbounded",system-ui,sans-serif;--f-body:"Instrument Sans",system-ui,sans-serif;--f-data:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box}html{color-scheme:dark}
@@ -197,9 +197,10 @@ GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZETB
 </script>
 <script src="analytics.js" defer></script>"""
 
+
 def kit_links(cur=None):
     return '<div class="grid">' + "".join(
-        f'<a class="card" href="{k["slug"]}"{" aria-current=\"page\"" if k["n"] == cur else ""}><b>Kit {k["n"]}</b><span>{usd(k["price"])} · {k["kwh"]} kWh · {k["pv"]} paneles</span></a>'
+        f'<a class="card" href="{k["slug"]}"{" aria-current=\"page\"" if k["n"] == cur else ""}><b>Kit {k["n"]}</b><span>{usd(k["price"])} · {k["kwh"]} kWh · {k["pv"]} panels</span></a>'
         for k in KITS) + "</div>"
 
 def faq_links(cur=None):
@@ -209,9 +210,9 @@ def faq_links(cur=None):
 
 FOOT = """<footer><div class="cols">
 <div><h4>Kits</h4><ul>{kits}</ul></div>
-<div><h4>Preguntas frecuentes</h4><ul><li><a href="preguntas-frecuentes">Todas las preguntas</a></li>{faqs}</ul></div>
-<div><h4>Contacto</h4><ul><li><a href="https://wa.me/12396104193" target="_blank" rel="noopener">WhatsApp +1 (239) 610-4193</a></li><li><a href="mailto:info@bbkenergy.com">info@bbkenergy.com</a></li><li>9990 Coconut Road, Unit 3502, Estero, FL 34135</li><li><a href="terminos.html">Términos</a> · <a href="privacidad.html">Privacidad</a></li></ul></div>
-</div><p>© 2026 BBK Energy Solutions LLC · Todos los derechos reservados.</p></footer>"""
+<div><h4>FAQ</h4><ul><li><a href="faq">All questions</a></li>{faqs}</ul></div>
+<div><h4>Contact</h4><ul><li><a href="https://wa.me/12396104193" target="_blank" rel="noopener">WhatsApp +1 (239) 610-4193</a></li><li><a href="mailto:info@bbkenergy.com">info@bbkenergy.com</a></li><li>9990 Coconut Road, Unit 3502, Estero, FL 34135</li><li><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></li></ul></div>
+</div><p>© 2026 BBK Energy Solutions LLC · All rights reserved.</p></footer>"""
 
 def footer():
     return FOOT.format(
@@ -222,14 +223,14 @@ def page(slug, title, desc, body, ld, eyebrow):
     url = f"{SITE}/{slug}"
     lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     return f"""<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#070B10">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="BBK Energy Solutions"><meta property="og:locale" content="es_US">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BBK Energy Solutions"><meta property="og:locale" content="en_US">
 <meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://www.bbkenergy.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -241,7 +242,7 @@ def page(slug, title, desc, body, ld, eyebrow):
 <script src="navidad.js" defer></script>
 </head>
 <body>
-<header><div class="bar"><a class="logo" href="./" aria-label="BBK Energy, inicio"><img class="logo-img" src="logo.webp" width="219" height="96" alt="BBK Energy Solutions"></a><a class="back" href="./#kits"><span aria-hidden="true">←</span><span>Ver<span class="long"> todos</span> los kits</span></a></div></header>
+<header><div class="bar"><a class="logo" href="./" aria-label="BBK Energy, home"><img class="logo-img" src="logo.webp" width="219" height="96" alt="BBK Energy Solutions"></a><a class="back" href="./#kits"><span aria-hidden="true">←</span><span>See<span class="long"> all</span> kits</span></a></div></header>
 <main>
 <span class="eyebrow">{e(eyebrow)}</span>
 {body}
@@ -260,97 +261,96 @@ def crumbs(items):
 
 def build_kit(k):
     n = k["n"]
-    title = f"Kit solar {n} para casa · {k['inv']}, {k['kwh']} kWh, {k['pv']} paneles · {usd(k['price'])} instalado | BBK Energy"
-    desc = f"Kit {n}: inversor híbrido {k['inv']} {k['vdc']} V ({k['vac']}), {k['bat']} ({k['kwh']} kWh) y {k['pv']} paneles de 550 W. {usd(k['price'])} con instalación incluida en Estados Unidos. Pagas después de instalar."
-    ac = ('<div class="box ok"><b>Admite aire acondicionado.</b> Sistema de 48 V con salida 110/220 V. <a href="aire-acondicionado-con-energia-solar">¿Qué aire puedo conectar?</a></div>'
+    title = f"Home Solar Kit {n} · {k['inv']}, {k['kwh']} kWh, {k['pv']} panels · {usd(k['price'])} installed | BBK Energy"
+    desc = f"Kit {n}: {k['inv']} {k['vdc']} V hybrid inverter ({k['vac']}), {k['bat']} ({k['kwh']} kWh) and {k['pv']} 550 W panels. {usd(k['price'])} with installation included in the United States. Pay after installation."
+    ac = ('<div class="box ok"><b>Runs air conditioning.</b> 48 V system with 110/220 V output. <a href="solar-air-conditioning">Which A/C can I connect?</a></div>'
           if k.get("ac") else
-          '<div class="box warn"><b>No está pensado para aire acondicionado.</b> Para un aire necesitas el <a href="kit-5">Kit 5</a> o el <a href="kit-6">Kit 6</a>.</div>')
-    video = (f'<a class="video" href="{k["video"]}" target="_blank" rel="noopener"><i aria-hidden="true">▶</i><span><b>Mira el Kit {n} funcionando</b><br><span style="color:var(--muted);font-size:13.5px">Vídeo en Facebook · se abre en una pestaña nueva</span></span></a>'
+          '<div class="box warn"><b>Not designed for air conditioning.</b> For an A/C you need <a href="kit-5">Kit 5</a> or <a href="kit-6">Kit 6</a>.</div>')
+    video = (f'<a class="video" href="{k["video"]}" target="_blank" rel="noopener"><i aria-hidden="true">▶</i><span><b>Watch Kit {n} in action</b><br><span style="color:var(--muted);font-size:13.5px">Video on Facebook · opens in a new tab</span></span></a>'
              if k.get("video") else "")
-    rows = [("Inversor híbrido", f"{k['inv']} · {k['vdc']} V · salida {k['vac']} · onda sinusoidal pura"),
-            ("Baterías", f"{k['bat']} · {k['kwh']} kWh en total"),
-            ("Paneles solares", f"{k['pv']} paneles de 550 W · {k['pvw']} W en total"),
-            ("Incluye", "Instalación, estructura, cables, protecciones, puesta a tierra y accesorios"),
-            ("Traslado", "Se cotiza aparte según tu dirección"),
-            ("Pago", "Después de instalar, sin reserva ni anticipo · tarjeta de crédito"),
-            ("Garantía", "Incluida en el servicio")]
+    rows = [("Hybrid inverter", f"{k['inv']} · {k['vdc']} V · {k['vac']} output · pure sine wave"),
+            ("Batteries", f"{k['bat']} · {k['kwh']} kWh total"),
+            ("Solar panels", f"{k['pv']} × 550 W panels · {k['pvw']} W total"),
+            ("Included", "Installation, mounting structure, wiring, protection devices, grounding and accessories"),
+            ("Delivery", "Quoted separately based on your address"),
+            ("Payment", "After installation, no reservation fee or deposit · credit cards accepted"),
+            ("Warranty", "Included with the service")]
     if k.get("extra"): rows.insert(3, ("Extra", k["extra"]))
     table = '<table class="specs">' + "".join(f"<tr><th scope=\"row\">{a}</th><td>{b}</td></tr>" for a, b in rows) + "</table>"
-    msg = f"Hola, vi el Kit {n} ({usd(k['price'])}) en la web. ¿Me confirmas el precio con traslado a mi dirección?"
-    body = f"""<p class="crumbs"><a href="./">Inicio</a> › <a href="./#kits">Kits</a> › Kit {n}</p>
+    msg = f"Hi, I saw Kit {n} ({usd(k['price'])}) on the website. Can you confirm the price with delivery to my address?"
+    body = f"""<p class="crumbs"><a href="./">Home</a> › <a href="./#kits">Kits</a> › Kit {n}</p>
 <div class="hero"><div>
-<h1>Kit solar {n} para tu casa</h1>
+<h1>Solar Kit {n} for your home</h1>
 <p class="lead">{e(k['fit'])}</p>
-<div class="price">{usd(k['price'])}<small>Instalación incluida · + traslado · $0 hasta que esté instalado y funcionando</small></div>
-<div class="cta"><a class="btn btn-wa" href="{e(wa(msg))}" target="_blank" rel="noopener">Pedir cotización por WhatsApp</a><a class="btn btn-ghost" href="./#kit{n}">Ver cómo funciona</a></div>
-</div><img src="img/kit{n}.webp" alt="Kit {n} de BBK Energy: inversor híbrido, baterías LiFePO4 y paneles solares" width="640" height="360" loading="eager"></div>
+<div class="price">{usd(k['price'])}<small>Installation included · + delivery · $0 until it's installed and working</small></div>
+<div class="cta"><a class="btn btn-wa" href="{e(wa(msg))}" target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn btn-ghost" href="./#kit{n}">See how it works</a></div>
+</div><img src="img/kit{n}.webp" alt="BBK Energy Kit {n}: hybrid inverter, LiFePO4 batteries and solar panels" width="640" height="360" loading="eager"></div>
 {video}
-<h2>Qué hace el Kit {n} en tu casa</h2>
+<h2>What Kit {n} does in your home</h2>
 <p>{e(k['desc'])}</p>
 {ac}
-<h2>Equipos que puedes conectar</h2>
-<p>Ejemplo de casa que el Kit {n} mantiene funcionando durante un apagón por huracán o tornado, aunque la red no vuelva en todo el día:</p>
+<h2>Appliances you can power</h2>
+<p>Example of a home that Kit {n} keeps running during a hurricane or tornado outage, even if the grid stays down all day:</p>
 <ul>{''.join(f'<li>{e(x)}</li>' for x in k['eq'])}</ul>
-<p>Cada casa es distinta: un asesor confirma el cálculo con tus equipos reales antes de cerrar el precio.</p>
-<h2>Especificaciones del Kit {n}</h2>
+<p>Every home is different: an advisor confirms the numbers with your actual appliances before closing the price.</p>
+<h2>Kit {n} specifications</h2>
 {table}
-<p style="font-size:14px;color:var(--muted)">Las marcas pueden variar según el inventario (normalmente inversores Anenji, baterías TB Solano y paneles Longi). Te confirmamos los modelos exactos al agendar la instalación. <a href="instalacion-y-garantia">Instalación, marcas y garantía</a>.</p>
-<h2>Compara con los otros kits</h2>
+<p style="font-size:14px;color:var(--muted)">Brands may vary with inventory (usually Anenji inverters, TB Solano batteries and Longi panels). We confirm the exact models when we schedule the installation. <a href="installation-and-warranty">Installation, brands and warranty</a>.</p>
+<h2>Compare with the other kits</h2>
 {kit_links(n)}
-<h2>Preguntas frecuentes</h2>
+<h2>Frequently asked questions</h2>
 {faq_links()}
 """
-    product = {"@context": "https://schema.org", "@type": "Product", "name": f"Kit solar {n} BBK Energy",
+    product = {"@context": "https://schema.org", "@type": "Product", "name": f"BBK Energy Solar Kit {n}",
                "description": desc, "image": f"{SITE}/img/kit{n}.webp", "url": f"{SITE}/{k['slug']}",
                "brand": {"@type": "Brand", "name": "BBK Energy Solutions"},
                "offers": {"@type": "Offer", "price": str(k["price"]), "priceCurrency": "USD", "availability": "https://schema.org/InStock",
                           "url": f"{SITE}/{k['slug']}", "seller": ORG}}
     if k.get("video"):
-        product["subjectOf"] = {"@type": "VideoObject", "name": f"Kit {n} de BBK Energy funcionando", "url": k["video"]}
-    return page(k["slug"], title, desc, body, [product, crumbs([("Inicio", ""), (f"Kit {n}", k["slug"])])], "Kits solares")
+        product["subjectOf"] = {"@type": "VideoObject", "name": f"BBK Energy Kit {n} in action", "url": k["video"]}
+    return page(k["slug"], title, desc, body, [product, crumbs([("Home", ""), (f"Kit {n}", k["slug"])])], "Solar kits")
 
 def faq_ld(qa):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
 
 def build_faq(f):
-    body = f"""<p class="crumbs"><a href="./">Inicio</a> › <a href="preguntas-frecuentes">Preguntas frecuentes</a></p>
+    body = f"""<p class="crumbs"><a href="./">Home</a> › <a href="faq">FAQ</a></p>
 <h1>{e(f['title'])}</h1>
 <p class="lead">{e(f['lead'])}</p>
 {''.join(f'<div class="qa"><h2>{e(q)}</h2><p>{e(a)}</p></div>' for q, a in f['qa'])}
-<div class="cta"><a class="btn btn-wa" href="{e(wa('Hola, tengo una pregunta sobre los kits solares.'))}" target="_blank" rel="noopener">Preguntar por WhatsApp</a><a class="btn btn-ghost" href="./#finder">Encuentra tu kit en 60 s</a></div>
-<h2>Nuestros kits</h2>
+<div class="cta"><a class="btn btn-wa" href="{e(wa('Hi, I have a question about the solar kits.'))}" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn btn-ghost" href="./#finder">Find your kit in 60 s</a></div>
+<h2>Our kits</h2>
 {kit_links()}
-<h2>Más preguntas</h2>
+<h2>More questions</h2>
 {faq_links(f['slug'])}
 """
-    desc = f["lead"]
-    return page(f["slug"], f"{f['title']} | BBK Energy", desc, body,
-                [faq_ld(f["qa"]), crumbs([("Inicio", ""), ("Preguntas frecuentes", "preguntas-frecuentes"), (f["title"], f["slug"])])],
-                "Preguntas frecuentes")
+    return page(f["slug"], f"{f['title']} | BBK Energy", f["lead"], body,
+                [faq_ld(f["qa"]), crumbs([("Home", ""), ("FAQ", "faq"), (f["title"], f["slug"])])],
+                "FAQ")
 
 def build_hub():
     allqa = [qa for f in FAQ for qa in f["qa"]]
-    body = """<p class="crumbs"><a href="./">Inicio</a> › Preguntas frecuentes</p>
-<h1>Preguntas frecuentes sobre los kits solares</h1>
-<p class="lead">Todo lo que nos preguntan antes de instalar un kit solar en casa: qué kit elegir, aire acondicionado, apagones, pago, instalación y garantía.</p>
-""" + "".join(f'<h2><a href="{f["slug"]}" style="color:var(--text);text-decoration:none">{e(f["title"])}</a></h2><p>{e(f["lead"])} <a href="{f["slug"]}">Leer más</a></p>' for f in FAQ) + f"""
-<h2>Nuestros kits</h2>
+    body = """<p class="crumbs"><a href="./">Home</a> › FAQ</p>
+<h1>Frequently asked questions about our solar kits</h1>
+<p class="lead">Everything people ask us before installing a home solar kit: which kit to choose, air conditioning, outages, payment, installation and warranty.</p>
+""" + "".join(f'<h2><a href="{f["slug"]}" style="color:var(--text);text-decoration:none">{e(f["title"])}</a></h2><p>{e(f["lead"])} <a href="{f["slug"]}">Read more</a></p>' for f in FAQ) + f"""
+<h2>Our kits</h2>
 {kit_links()}
 """
-    return page("preguntas-frecuentes", "Preguntas frecuentes sobre kits solares para casa | BBK Energy",
-                "Respuestas sobre kits solares para casa: qué kit necesito, aire acondicionado, apagones por huracanes y tornados, pago después de instalar, instalación y garantía.",
-                body, [faq_ld(allqa), crumbs([("Inicio", ""), ("Preguntas frecuentes", "preguntas-frecuentes")])], "Ayuda")
+    return page("faq", "Frequently asked questions about home solar kits | BBK Energy",
+                "Answers about home solar kits: which kit I need, air conditioning, hurricane and tornado outages, paying after installation, installation and warranty.",
+                body, [faq_ld(allqa), crumbs([("Home", ""), ("FAQ", "faq")])], "Help")
 
 def main():
     out = {}
     for k in KITS: out[k["slug"] + ".html"] = build_kit(k)
     for f in FAQ: out[f["slug"] + ".html"] = build_faq(f)
-    out["preguntas-frecuentes.html"] = build_hub()
+    out["faq.html"] = build_hub()
     for name, s in out.items():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as fh: fh.write(s)
     # sitemap
-    urls = ["", "terminos.html", "privacidad.html", "uso-de-datos.html", "preguntas-frecuentes"] + [k["slug"] for k in KITS] + [f["slug"] for f in FAQ] 
+    urls = ["", "terms.html", "privacy.html", "data-use.html", "faq"] + [k["slug"] for k in KITS] + [f["slug"] for f in FAQ]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh: fh.write(sm)

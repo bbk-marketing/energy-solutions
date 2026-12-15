@@ -32,12 +32,12 @@
     var bar = document.createElement("div");
     bar.id = "cookie-bar";
     bar.setAttribute("role", "dialog");
-    bar.setAttribute("aria-label", "Aviso de cookies");
+    bar.setAttribute("aria-label", "Cookie notice");
     bar.innerHTML =
-      '<p>Usamos cookies de Google Analytics para contar las visitas y mejorar la web. ' +
-      '<a href="privacidad.html#s6" target="_blank" rel="noopener">Más información</a></p>' +
-      '<div class="cb-row"><button type="button" class="cb-no">Rechazar</button>' +
-      '<button type="button" class="cb-ok">Aceptar</button></div>';
+      '<p>We use Google Analytics cookies to count visits and improve the website. ' +
+      '<a href="privacy.html#s6" target="_blank" rel="noopener">Learn more</a></p>' +
+      '<div class="cb-row"><button type="button" class="cb-no">Decline</button>' +
+      '<button type="button" class="cb-ok">Accept</button></div>';
     bar.querySelector(".cb-ok").onclick = function () { decide("granted"); };
     bar.querySelector(".cb-no").onclick = function () { decide("denied"); };
     document.body.appendChild(bar);

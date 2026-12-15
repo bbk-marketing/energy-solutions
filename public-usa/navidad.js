@@ -62,7 +62,7 @@
   var eb = document.querySelector(".hero .eyebrow");
   if (eb) {
     var gr = document.createElement("div"); gr.className = "xmas-greet";
-    gr.innerHTML = '<span aria-hidden="true">🎄</span><span><b>¡Feliz Navidad!</b> Que estas fiestas no se vaya la luz en casa.</span>';
+    gr.innerHTML = '<span aria-hidden="true">🎄</span><span><b>Merry Christmas!</b> May your lights stay on all holiday season.</span>';
     eb.parentNode.insertBefore(gr, eb); eb.style.display = "block";
   }
 
@@ -101,7 +101,7 @@
   // Botón para apagar/encender la nieve: en la franja superior y, en móvil, dentro del menú
   var on = snowPref() !== "off", btns = [];
   function label() {
-    var t = on ? "Quitar nieve" : "Poner nieve";
+    var t = on ? "Turn off snow" : "Turn on snow";
     btns.forEach(function (b) {
       b.innerHTML = '<span aria-hidden="true">❄</span> ' + t;
       b.setAttribute("aria-pressed", on ? "true" : "false");

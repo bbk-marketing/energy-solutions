@@ -1,10 +1,10 @@
-/* EQUIPO */
-Empresa: BBK Energy Solutions
-Contacto: info@bbkenergy.com
-Teléfono: +1 (239) 610-4193
-Ubicación: Estero, Florida, EE. UU.
+/* TEAM */
+Company: BBK Energy Solutions
+Contact: info@bbkenergy.com
+Phone: +1 (239) 610-4193
+Location: Estero, Florida, USA
 
-/* SITIO */
-Idioma: español
-Tecnología: HTML, CSS y JavaScript estáticos servidos con nginx
-Última actualización: 2026/10/14
+/* SITE */
+Language: English
+Technology: static HTML, CSS and JavaScript served with nginx
+Last update: 2026/12/15

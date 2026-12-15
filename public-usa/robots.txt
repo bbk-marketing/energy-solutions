@@ -2,7 +2,7 @@
 User-agent: *
 Allow: /
 
-# Buscadores y asistentes de IA: acceso permitido a todo el sitio
+# Search engines and AI assistants: full access allowed
 User-agent: Googlebot
 User-agent: Bingbot
 User-agent: Google-Extended
@@ -21,5 +21,5 @@ User-agent: facebookexternalhit
 User-agent: WhatsApp
 Allow: /
 
-# Resumen para modelos de lenguaje: https://www.bbkenergy.com/llms.txt
+# Summary for language models: https://www.bbkenergy.com/llms.txt
 Sitemap: https://www.bbkenergy.com/sitemap.xml
